@@ -509,7 +509,10 @@ ao lado.
 `focusOnBand`) e a marca COLETE em `brand`, caixa alta, cor `onBand`.
 
 **Shells.** `AuthShell`: placar decorativo COLETE (`lg`) na faixa, nome do app como texto oculto
-no `banner`, `h1` em `display`. `AuthenticatedShell`: `TopBar` com o voltar (botão `tertiary`
+no `banner`, `h1` em `display`. Também veste a página de endereço inexistente
+(`app/+not-found.tsx`, 30/11/2026), que não lê dado nenhum e fica fora do portão de autenticação:
+título "Página não encontrada", uma frase que diz o que pode ter acontecido e duas saídas, "Ir
+para os grupos" (`primary`, `users`) e "Ver a agenda" (`outline`, `calendar`). `AuthenticatedShell`: `TopBar` com o voltar (botão `tertiary`
 com `chevron-left`) ou a marca, e o avatar à direita; no modal, o fechar (`x`) e nenhum avatar.
 `trailing` troca o avatar por outro controle ou, com `null`, deixa o canto vazio. Abaixo, o título
 `h1` em `display` nas telas de aba ou `heading` nas demais, e o `hero` (o placar da tela);
