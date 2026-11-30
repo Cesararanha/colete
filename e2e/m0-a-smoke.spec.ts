@@ -150,3 +150,36 @@ test('web safe areas win over the React Native Web padding reset', async ({ page
   await expect(frame).toHaveCSS('padding-bottom', '17px');
   await expect(frame).toHaveCSS('padding-left', '19px');
 });
+
+test('the design system catalog shows every button variant and state', async ({ page }) => {
+  await page.goto('/design-system');
+
+  for (const name of ['Contorno', 'Contorno destrutivo', 'Compacto']) {
+    await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
+  }
+  await expect(page.getByRole('heading', { level: 3, name: 'Estados do botão' })).toBeVisible();
+  for (const caption of [
+    'Hover: opacidade 0,84',
+    'Pressionado: escala 0,98',
+    'Foco: anel de 2 px',
+  ]) {
+    await expect(page.getByText(caption, { exact: false }).first()).toBeVisible();
+  }
+  // Disabled stays a focusable button that says why it does nothing.
+  const disabled = page.getByRole('button', { name: 'Desabilitado', exact: true });
+  await expect(disabled).toHaveAttribute('aria-disabled', 'true');
+  await expect(disabled).toHaveAccessibleDescription(/só o dono pode fazer isto/u);
+  for (const state of ['Erro', 'Sucesso', 'Carregando', 'Pendente']) {
+    await expect(page.getByText(state, { exact: true })).toBeVisible();
+  }
+  await expect(
+    page.getByRole('status').filter({ hasText: 'Exemplo de carregamento' }),
+  ).toBeVisible();
+
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(
+    results.violations.filter((violation) =>
+      ['critical', 'serious'].includes(violation.impact ?? ''),
+    ),
+  ).toEqual([]);
+});

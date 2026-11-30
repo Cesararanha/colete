@@ -249,7 +249,11 @@ mobile e web; ela não muda por sistema operacional.
 
 A interface roda só no tema escuro, qualquer que seja a preferência do sistema (decisão de
 14/10/2026). O catálogo estático dos componentes está em `app/design-system.tsx` (código em
-`src/features/design-system/`).
+`src/features/design-system/`). Desde 30/11/2026 ele mostra as seis variantes do botão mais a
+compacta, os estados do botão (hover, pressionado e foco como ilustração estática, porque o
+catálogo não consegue segurar esses estados; desabilitado e selecionado reais), o campo normal,
+com foco e com erro, e os estados de mensagem: erro, sucesso, carregando e pendente. O campo não
+tem estado de sucesso: a confirmação vem pela mensagem de sucesso depois do envio.
 
 ## Colors
 
