@@ -18,6 +18,7 @@ import { spacing } from '@/theme/spacing';
 import { useAuthFlowStore } from './auth-flow-store';
 import { focusFirstInvalid } from './form-utils';
 import { FormAlert } from './FormAlert';
+import { InviteNotice } from './InviteNotice';
 import { authErrorMessage, fieldMessage } from './messages';
 import { passwordStrength, signUpSchema, type SignUpValues } from './schemas';
 
@@ -62,6 +63,7 @@ export function SignUpScreen() {
   return (
     <AuthShell description={pt.auth.signup.description} title={pt.auth.signup.title}>
       <AppCard>
+        <InviteNotice />
         {signup.error === null ? null : <FormAlert message={authErrorMessage(signup.error)} />}
         <View style={styles.form}>
           <Controller

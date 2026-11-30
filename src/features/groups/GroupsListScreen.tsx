@@ -163,13 +163,21 @@ export function GroupsListScreen({
           {pt.groups.list.activeOverline}
         </Text>
         <Scoreboard
-          accessibilityLabel={pt.groups.list.activeCount(activeGroups, MAX_ACTIVE_GROUPS)}
+          accessibilityLabel={pt.groups.list.activeCaption(activeGroups, MAX_ACTIVE_GROUPS)}
           groups={[
             { chars: String(activeGroups).padStart(2, '0') },
             { chars: String(MAX_ACTIVE_GROUPS).padStart(2, '0'), reference: true },
           ]}
           testID="groups-scoreboard"
         />
+        {/* Avaliação da 3ª AV: o placar sozinho foi lido como placar de jogo ou relógio. */}
+        <Text
+          aria-hidden
+          style={[styles.caption, { color: colors.onBandMuted }]}
+          testID="groups-scoreboard-caption"
+        >
+          {pt.groups.list.activeCaption(activeGroups, MAX_ACTIVE_GROUPS)}
+        </Text>
       </View>
     );
   const rows: ListedGroup[] = listing.data
@@ -186,18 +194,7 @@ export function GroupsListScreen({
   return (
     <AuthenticatedListShell
       data={rows}
-      footer={
-        rows.length > 0 ? (
-          actions
-        ) : empty ? (
-          <AppButton
-            icon="hash"
-            label={pt.groups.list.join}
-            onPress={() => router.push('/join')}
-            variant="tertiary"
-          />
-        ) : undefined
-      }
+      footer={rows.length > 0 ? actions : undefined}
       hero={hero}
       keyExtractor={(row) => `${row.kind}:${row.id}`}
       renderItem={(row) =>
@@ -225,8 +222,15 @@ export function GroupsListScreen({
           kind="empty"
           title={pt.groups.list.emptyTitle}
           message={pt.groups.list.emptyBody}
-          actionLabel={pt.groups.list.create}
-          action={() => router.push('/grupos/criar')}
+          // Teste A/B da 3ª AV: com "Entrar com código" como botão principal,
+          // mais gente achou o caminho no primeiro toque.
+          action={() => router.push('/join')}
+          actionIcon="hash"
+          actionLabel={pt.groups.list.join}
+          actionVariant="primary"
+          secondaryAction={() => router.push('/grupos/criar')}
+          secondaryActionIcon="plus"
+          secondaryActionLabel={pt.groups.list.create}
         />
       ) : null}
     </AuthenticatedListShell>
@@ -236,6 +240,7 @@ export function GroupsListScreen({
 const styles = StyleSheet.create({
   actions: { gap: spacing.sm },
   body: { ...typography.support },
+  caption: { ...typography.support },
   hero: { gap: spacing.ms },
   meta: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
   metaStrong: { ...typography.supportStrong },

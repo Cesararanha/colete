@@ -83,6 +83,15 @@ function Board({ roster }: { roster: MatchRoster }) {
   const { colors } = useTheme();
   const chip = viewerChip(roster);
   const open = Math.max(0, roster.field_slots - roster.confirmed_count);
+  // Avaliação da 3ª AV: "5/10", o chip "5 vagas abertas" e a linha "5 vagas"
+  // diziam a mesma coisa. Quando o chip já conta as vagas, a linha de baixo
+  // fica só com o que ele não diz (a espera), e some se não sobrar nada.
+  const chipCountsOpen = roster.viewer.status === 'out' && !roster.started && open > 0;
+  const summary = chipCountsOpen
+    ? roster.waitlist_count > 0
+      ? pt.matches.detail.waitingSummary(roster.waitlist_count)
+      : ''
+    : pt.matches.detail.openSummary(open, roster.waitlist_count);
   return (
     <View style={[styles.board, { backgroundColor: colors.scoreboard }]}>
       <View style={styles.boardTop}>
@@ -118,9 +127,9 @@ function Board({ roster }: { roster: MatchRoster }) {
         ratio={roster.confirmed_count / Math.max(1, roster.field_slots)}
         track={colors.scoreTileTop}
       />
-      {roster.canceled ? null : (
+      {roster.canceled || summary === '' ? null : (
         <Text style={[styles.boardFoot, { color: colors.digitDim }]} testID="match-board-summary">
-          {pt.matches.detail.openSummary(open, roster.waitlist_count)}
+          {summary}
         </Text>
       )}
     </View>
@@ -741,7 +750,13 @@ function Rosters({
           </View>
         ) : null}
       </View>
-      <MatchTeamsSection ended={ended} matchId={matchId} profileId={profileId} roster={roster} />
+      <MatchTeamsSection
+        ended={ended}
+        matchId={matchId}
+        profileId={profileId}
+        roster={roster}
+        unrated={unrated}
+      />
       <View style={styles.section} testID="match-waitlist">
         <Text aria-level={2} role="heading" style={[styles.heading, { color: colors.text }]}>
           {pt.matches.detail.waitlistTitle}

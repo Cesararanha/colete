@@ -6,7 +6,7 @@ import { radius, spacing } from '@/theme/spacing';
 import { typography } from '@/theme/typography';
 
 import { AppButton } from './AppButton';
-import { AppIcon } from './AppIcon';
+import { AppIcon, type IconName } from './AppIcon';
 import { AppSkeleton } from './AppSkeleton';
 import { SurfaceContext } from './SurfaceContext';
 
@@ -14,9 +14,14 @@ type AsyncNoticeProps =
   | { kind: 'loading'; message: string }
   | {
       action: () => void;
+      actionIcon?: IconName;
       actionLabel: string;
+      actionVariant?: 'primary' | 'secondary';
       kind: 'empty' | 'network';
       message: string;
+      secondaryAction?: () => void;
+      secondaryActionIcon?: IconName;
+      secondaryActionLabel?: string;
       title: string;
     };
 
@@ -47,7 +52,20 @@ export function AsyncNotice(props: AsyncNoticeProps) {
         <Text style={[styles.title, { color: colors.text }]}>{props.title}</Text>
         <Text style={[styles.message, { color: colors.textMuted }]}>{props.message}</Text>
         <SurfaceContext.Provider value="raised">
-          <AppButton label={props.actionLabel} onPress={props.action} variant="secondary" />
+          <AppButton
+            {...(props.actionIcon ? { icon: props.actionIcon } : {})}
+            label={props.actionLabel}
+            onPress={props.action}
+            variant={props.actionVariant ?? 'secondary'}
+          />
+          {props.secondaryAction && props.secondaryActionLabel ? (
+            <AppButton
+              {...(props.secondaryActionIcon ? { icon: props.secondaryActionIcon } : {})}
+              label={props.secondaryActionLabel}
+              onPress={props.secondaryAction}
+              variant="outline"
+            />
+          ) : null}
         </SurfaceContext.Provider>
       </View>
     </View>
