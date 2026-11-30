@@ -1,0 +1,74 @@
+[
+  {
+    "tela": "entrar",
+    "acessibilidade": 100,
+    "boasPraticas": 100,
+    "desempenho": 100,
+    "falhasA11y": []
+  },
+  {
+    "tela": "criar-conta",
+    "acessibilidade": 100,
+    "boasPraticas": 100,
+    "desempenho": 100,
+    "falhasA11y": []
+  },
+  {
+    "tela": "404",
+    "acessibilidade": 100,
+    "boasPraticas": 93,
+    "desempenho": 100,
+    "falhasA11y": [],
+    "obs": "main 854b0c7: tela padrão do Expo Router, em inglês"
+  },
+  {
+    "tela": "grupos",
+    "acessibilidade": 100,
+    "boasPraticas": 100,
+    "desempenho": 100,
+    "falhasA11y": [
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "tela": "agenda",
+    "acessibilidade": 100,
+    "boasPraticas": 100,
+    "desempenho": 100,
+    "falhasA11y": [
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "tela": "racha",
+    "acessibilidade": 100,
+    "boasPraticas": 96,
+    "desempenho": 91,
+    "falhasA11y": []
+  },
+  {
+    "tela": "grupo",
+    "acessibilidade": 100,
+    "boasPraticas": 96,
+    "desempenho": 98,
+    "falhasA11y": [
+      "label-content-name-mismatch"
+    ]
+  },
+  {
+    "tela": "criar-racha",
+    "acessibilidade": 100,
+    "boasPraticas": 100,
+    "desempenho": 100,
+    "falhasA11y": []
+  },
+  {
+    "tela": "perfil",
+    "acessibilidade": 100,
+    "boasPraticas": 100,
+    "desempenho": 100,
+    "falhasA11y": [
+      "label-content-name-mismatch"
+    ]
+  }
+]
