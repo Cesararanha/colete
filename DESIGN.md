@@ -483,7 +483,9 @@ check de sucesso. O ícone fica fora da região viva. A região vazia continua m
 
 **`AsyncNotice`.** Carregando: texto em `textMuted` mais o `AppSkeleton`. Vazio: ícone `inbox`.
 Falha de rede: ícone `wifi-off` em `critical` e `role="alert"`. Os dois últimos trazem título em
-`row`, mensagem em `support` e uma ação `secondary`, sobre `surfaceRaised` com raio 18.
+`row`, mensagem em `support` e uma ação `secondary`, sobre `surfaceRaised` com raio 18. A ação
+pode ser `primary` e ganhar ícone, e uma segunda ação vem em `outline` abaixo dela: é o caso do
+Grupos vazio, com "Entrar com código" principal e "Criar grupo" em contorno (3ª AV, teste A/B).
 
 **`AppSkeleton`.** Linhas de 18 de altura em `fieldBorder` com opacidade 0,28, raio 8; a última
 tem 68% da largura.
@@ -503,7 +505,9 @@ no topo, rótulo em 700 e cor `indicator`. `rail`: item do trilho lateral, com o
 máxima de 420 e raio 22. As pastilhas encolhem para caber na largura medida do próprio placar,
 até 40% do tamanho. Com número real: `role="img"` e um rótulo legível, com as pastilhas fora da
 árvore de acessibilidade. Decorativo (`decorative`): inteiro fora dela, com o texto real na tela
-ao lado.
+ao lado. O placar de Grupos ativos traz embaixo uma legenda em `support` que diz o
+que os dois números são ("Você está em 1 grupo. Cada pessoa pode participar de até 5."); o mesmo
+texto é o rótulo do placar, e a legenda fica fora da árvore de acessibilidade.
 
 **`BrandBand` e `BrandWordmark`.** A faixa da marca (`data-band`, que troca o anel de foco para
 `focusOnBand`) e a marca COLETE em `brand`, caixa alta, cor `onBand`.
@@ -608,6 +612,14 @@ Alvo: WCAG 2.2 AA (`docs/15`, `PRODUCT.md`).
   `avatar`, `textSoft`, `on*`, `track` e `divider` (`docs/29` §9). Os PRs H (ícone do grupo,
   `lilac` e `sand`), M6 (notas) e L (times) seguem a mesma seção.
 - **19/10/2026 — cores dos coletes dos times** (`team-coletes.ts`).
+- **30/11/2026 — ajustes da avaliação da 3ª AV** (simulada por IA, `docs/3av-ux/avaliacao-ia`
+  na branch de evidências): legenda no placar de Grupos ativos; Grupos vazio com "Entrar com
+  código" como ação principal; "Remover" jogador do racha em `destructive` só texto, abaixo de
+  "Marcar pago" em `outline` compacto; no placar do Racha, quando o chip já conta as vagas
+  abertas, a linha de baixo diz só a espera ou some; aviso de convite pendente em Entrar e Criar
+  conta, sem o nome do grupo, que só é lido depois do login; a tela de Notas diz o que valem 1 e 5;
+  o sorteio de times mostra antes do toque o motivo conhecido que o impede, sem desabilitar o
+  botão, porque quem decide é o servidor.
 - **20/10/2026 — ícone do app** redesenhado na paleta, com fundo #0A1120 (`docs/26`).
 - **Manifest do PWA** (`public/manifest.webmanifest`): nome e nome curto "Colete",
   `display: standalone`, `orientation: any`, `theme_color` #0A1120 e `background_color` #0A1120,

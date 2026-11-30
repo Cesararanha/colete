@@ -18,7 +18,7 @@ export const pt = {
     list: {
       title: 'Grupos',
       emptyTitle: 'Você ainda não participa de um grupo',
-      emptyBody: 'Crie um grupo ou entre com um código de convite.',
+      emptyBody: 'Recebeu um código de um amigo? Entre com ele. Ou crie o seu grupo.',
       create: 'Criar grupo',
       join: 'Entrar com código',
       pending: 'Aguardando aprovação',
@@ -33,6 +33,10 @@ export const pt = {
       activeOverline: 'Grupos ativos',
       activeCount: (count: number, limit: number) =>
         `${count} de ${limit} ${limit === 1 ? 'grupo ativo' : 'grupos ativos'}`,
+      activeCaption: (count: number, limit: number) =>
+        count === 0
+          ? `Cada pessoa pode participar de até ${limit} grupos.`
+          : `Você está em ${count} ${count === 1 ? 'grupo' : 'grupos'}. Cada pessoa pode participar de até ${limit}.`,
     },
     detail: {
       eyebrow: 'Seu grupo',
@@ -267,7 +271,9 @@ export const pt = {
   ratings: {
     eyebrow: 'Organização',
     title: 'Notas dos jogadores',
-    description: '',
+    // Avaliação da 3ª AV: a escala de 1 a 5 não dizia o que cada ponta vale.
+    description:
+      'De 1 (está começando) a 5 (joga muito). A nota serve para o sorteio montar times equilibrados.',
     back: 'Voltar ao grupo',
     open: 'Avaliar jogadores',
     mine: 'Minha nota',
@@ -499,6 +505,7 @@ export const pt = {
         ]
           .filter(Boolean)
           .join(' · '),
+      waitingSummary: (waiting: number) => `${waiting} na espera`,
       waitlistPosition: (position: number) => `${position}º na espera`,
       startedChip: 'Já começou',
       canceledChip: 'Cancelado',
@@ -608,6 +615,8 @@ export const pt = {
       unequalBody:
         'Com esse número de confirmados, um time fica com um jogador a mais. A média por jogador não compensa jogar com uma pessoa a menos.',
       drawAnyway: 'Sortear assim',
+      blockedRatings: (count: number) =>
+        `${count} ${count === 1 ? 'confirmado está' : 'confirmados estão'} sem nota. Dê a nota em Notas dos jogadores antes de sortear.`,
       errors: {
         ratingsMissing: 'Há confirmados sem nota. Dê a nota a todos antes de sortear.',
         teamSize: (count: number) =>
@@ -821,6 +830,8 @@ export const pt = {
     shell: {
       eyebrow: 'Identidade protegida',
     },
+    inviteNotice:
+      'Você abriu um convite para um grupo. Entre ou crie sua conta: depois disso, o convite abre sozinho.',
     fields: {
       name: 'Nome',
       email: 'E-mail',

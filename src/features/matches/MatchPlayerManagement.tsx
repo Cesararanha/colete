@@ -279,7 +279,10 @@ export function RemoveMatchPlayer({
           label={pt.matchPlayers.remove}
           accessibilityLabel={pt.matchPlayers.confirmTitle(entryName(entry))}
           testID={id}
-          variant="outline-destructive"
+          // Avaliação da 3ª AV: com contorno e largura total, "Remover" chamava
+          // mais atenção que "Marcar pago", a ação de toda semana. Só texto, e
+          // a confirmação continua antes de remover.
+          variant="destructive"
           onPress={() => {
             actions.clearError();
             actions.discardIntent();

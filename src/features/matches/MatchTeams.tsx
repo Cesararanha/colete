@@ -137,12 +137,15 @@ export function MatchTeamsSection({
   matchId,
   profileId,
   roster,
+  unrated = 0,
 }: {
   /** The match is over: nobody may draw again (can_draw is false after ends_at). */
   ended: boolean;
   matchId: string;
   profileId: string;
   roster: MatchRoster;
+  /** Confirmed without a rating, as the organization reads it; 0 when unknown. */
+  unrated?: number;
 }) {
   const { colors } = useTheme();
   // Under the match's key: a presence, payment or draw re-reads it with the roster.
@@ -194,6 +197,14 @@ export function MatchTeamsSection({
   // Below two per team the server refuses first (TEAM_SIZE_INVALID); asking about sizes would mislead.
   const unequal =
     (roster.confirmed_count >= 2 * count && roster.confirmed_count % count !== 0) || askedUnequal;
+  // Avaliação da 3ª AV: o botão ficava ativo e o motivo só aparecia depois do
+  // toque. O que se sabe aqui é dito antes; o servidor continua decidindo.
+  const blocker =
+    roster.confirmed_count < 2 * count
+      ? pt.matches.teams.errors.teamSize(count)
+      : unrated > 0
+        ? pt.matches.teams.blockedRatings(unrated)
+        : null;
   const draw = (confirmUnequal: boolean) => {
     setMessage('');
     void actions
@@ -336,25 +347,40 @@ export function MatchTeamsSection({
               variant="outline"
             />
           ) : (
-            <AppButton
-              ariaDisabled={actions.pending}
-              icon="shuffle"
-              label={actions.pending ? pt.matches.teams.drawing : pt.matches.teams.draw}
-              onPress={() => {
-                if (actions.pending) return;
-                setMessage('');
-                actions.clearError();
-                if (unequal) setConfirming(true);
-                else draw(false);
-              }}
-              testID="match-teams-draw"
-            />
+            <>
+              {blocker && errorMessage === '' ? (
+                <Text
+                  nativeID={DRAW_BLOCKER_ID}
+                  style={[styles.body, { color: colors.textSoft }]}
+                  testID="match-teams-blocker"
+                >
+                  {blocker}
+                </Text>
+              ) : null}
+              <AppButton
+                ariaDisabled={actions.pending}
+                describedBy={blocker && errorMessage === '' ? DRAW_BLOCKER_ID : undefined}
+                icon="shuffle"
+                label={actions.pending ? pt.matches.teams.drawing : pt.matches.teams.draw}
+                onPress={() => {
+                  if (actions.pending) return;
+                  setMessage('');
+                  actions.clearError();
+                  if (unequal) setConfirming(true);
+                  else draw(false);
+                }}
+                testID="match-teams-draw"
+              />
+            </>
           )}
         </View>
       ) : null}
     </View>
   );
 }
+
+/** The text that says why the draw cannot run yet; the draw button points to it. */
+const DRAW_BLOCKER_ID = 'match-teams-blocker';
 
 const styles = StyleSheet.create({
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm, minWidth: 0 },

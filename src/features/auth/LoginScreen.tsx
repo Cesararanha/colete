@@ -19,6 +19,7 @@ import { forgetPendingSignup } from '@/lib/pending-signup';
 import { deletionProtocolStore } from '../profile/deletion-protocol';
 import { focusFirstInvalid } from './form-utils';
 import { FormAlert } from './FormAlert';
+import { InviteNotice } from './InviteNotice';
 import { fieldMessage, loginErrorMessage } from './messages';
 import { loginSchema, type LoginValues } from './schemas';
 
@@ -54,6 +55,7 @@ export function LoginScreen() {
   return (
     <AuthShell description={pt.auth.login.description} title={pt.auth.login.title}>
       <AppCard>
+        <InviteNotice />
         {login.error === null ? null : <FormAlert message={loginErrorMessage(login.error)} />}
         <View style={styles.form}>
           <Controller
