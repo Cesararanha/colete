@@ -150,3 +150,33 @@ test('web safe areas win over the React Native Web padding reset', async ({ page
   await expect(frame).toHaveCSS('padding-bottom', '17px');
   await expect(frame).toHaveCSS('padding-left', '19px');
 });
+
+test('an unknown address shows the friendly page with two ways out', async ({ page }) => {
+  await page.goto('/este-endereco-nao-existe');
+
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Página não encontrada' }),
+  ).toBeVisible();
+  await expect(page).toHaveTitle('Página não encontrada · Colete');
+  await expect(
+    page.getByText('Este endereço não existe no Colete.', { exact: false }),
+  ).toBeVisible();
+  // The default English page of the router must never appear.
+  await expect(page.getByText(/unmatched route|could not be found/i)).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Ir para os grupos' })).toHaveAttribute(
+    'href',
+    '/grupos',
+  );
+  await expect(page.getByRole('link', { name: 'Ver a agenda' })).toHaveAttribute('href', '/rachas');
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+  );
+  expect(overflow).toBe(false);
+  const results = await new AxeBuilder({ page }).analyze();
+  expect(
+    results.violations.filter((violation) =>
+      ['critical', 'serious'].includes(violation.impact ?? ''),
+    ),
+  ).toEqual([]);
+});

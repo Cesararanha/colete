@@ -785,6 +785,13 @@ export const pt = {
     uploadResult: (name: string, mimeType: string, size: number) =>
       `${name} · ${mimeType} · ${size} bytes. Nenhum byte foi persistido ou enviado.`,
   },
+  notFound: {
+    title: 'Página não encontrada',
+    description:
+      'Este endereço não existe no Colete. O link pode ter chegado incompleto ou o racha pode ter saído da agenda. Escolha para onde ir.',
+    groups: 'Ir para os grupos',
+    matches: 'Ver a agenda',
+  },
   common: {
     /** HX-003: the time the screen last read, on the device's clock. */
     updatedAt: (time: string) => `Atualizado às ${time}`,
