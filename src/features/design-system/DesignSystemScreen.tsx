@@ -2,7 +2,7 @@ import Head from 'expo-router/head';
 import type { ReactNode } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { AppAlert, AppStatus } from '@/components/ui/AppAlert';
+import { AppAlert, AppProgress, AppStatus } from '@/components/ui/AppAlert';
 import { AppButton } from '@/components/ui/AppButton';
 import { AppCard } from '@/components/ui/AppCard';
 import { AppIcon } from '@/components/ui/AppIcon';
@@ -14,7 +14,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading';
 import { pt } from '@/lib/i18n/pt';
 import { colors as palettes, type ThemeColors } from '@/theme/colors';
 import { useTheme } from '@/theme/ThemeProvider';
-import { radius, spacing } from '@/theme/spacing';
+import { radius, size, spacing } from '@/theme/spacing';
 import { typography } from '@/theme/typography';
 
 const copy = pt.designSystem;
@@ -53,6 +53,38 @@ function Palette({ name, palette }: { name: string; palette: ThemeColors }) {
         ))}
       </View>
     </AppCard>
+  );
+}
+
+/** A static picture of the primary button in a state the catalog cannot hold (hover, press, focus). */
+function ButtonLook({ caption, look }: { caption: string; look: 'hover' | 'pressed' | 'focus' }) {
+  const { colors } = useTheme();
+  const button = (
+    <View
+      style={[
+        styles.look,
+        {
+          backgroundColor: colors.primary,
+          opacity: look === 'hover' ? 0.84 : 1,
+          transform: [{ scale: look === 'pressed' ? 0.98 : 1 }],
+        },
+      ]}
+    >
+      <AppIcon color={colors.onPrimary} name="plus" />
+      <Text style={[styles.lookLabel, { color: colors.onPrimary }]}>{copy.primary}</Text>
+    </View>
+  );
+  return (
+    <View style={styles.lookItem}>
+      <View aria-hidden>
+        {look === 'focus' ? (
+          <View style={[styles.lookRing, { borderColor: colors.focus }]}>{button}</View>
+        ) : (
+          button
+        )}
+      </View>
+      <Text style={[styles.caption, { color: colors.textMuted }]}>{caption}</Text>
+    </View>
   );
 }
 
@@ -149,6 +181,35 @@ export function DesignSystemScreen() {
         <AppButton icon="hash" label={copy.tertiary} onPress={noop} variant="tertiary" />
         <AppButton icon="slash" label={copy.destructive} onPress={noop} variant="destructive" />
         <AppButton label={copy.selected} onPress={noop} pressed variant="secondary" />
+        <AppButton icon="share-2" label={copy.outline} onPress={noop} variant="outline" />
+        <AppButton
+          icon="log-out"
+          label={copy.outlineDestructive}
+          onPress={noop}
+          variant="outline-destructive"
+        />
+        <View style={styles.compactRow}>
+          <AppButton compact icon="plus" label={copy.compact} onPress={noop} />
+        </View>
+        <Text aria-level={3} role="heading" style={[styles.subTitle, { color: colors.text }]}>
+          {copy.buttonStates}
+        </Text>
+        <ButtonLook caption={copy.stateHover} look="hover" />
+        <ButtonLook caption={copy.statePressed} look="pressed" />
+        <ButtonLook caption={copy.stateFocus} look="focus" />
+        <AppButton
+          ariaDisabled
+          describedBy="design-system-disabled-reason"
+          icon="slash"
+          label={copy.stateDisabled}
+          onPress={noop}
+        />
+        <Text
+          nativeID="design-system-disabled-reason"
+          style={[styles.caption, { color: colors.textMuted }]}
+        >
+          {copy.disabledReason}
+        </Text>
       </Section>
 
       <Section title={copy.field}>
@@ -181,8 +242,13 @@ export function DesignSystemScreen() {
       </Section>
 
       <Section title={copy.states}>
+        <Text style={[styles.subLabel, { color: colors.text }]}>{copy.stateError}</Text>
         <AppAlert message={copy.alertSample} />
+        <Text style={[styles.subLabel, { color: colors.text }]}>{copy.stateSuccess}</Text>
         <AppStatus message={copy.statusSample} />
+        <Text style={[styles.subLabel, { color: colors.text }]}>{copy.stateLoading}</Text>
+        <AppProgress message={copy.progressSample} />
+        <Text style={[styles.subLabel, { color: colors.text }]}>{copy.statePending}</Text>
         <View style={styles.pending}>
           <AppIcon color={colors.warning} name="clock" />
           <Text style={[styles.pendingText, { color: colors.warning }]}>{copy.pendingSample}</Text>
@@ -202,7 +268,20 @@ const styles = StyleSheet.create({
   focusDemo: { alignItems: 'stretch' },
   focusField: { borderRadius: radius.field, borderWidth: 1, height: 56 },
   focusRing: { borderRadius: radius.field + 4, borderWidth: 2, padding: 2 },
+  compactRow: { alignItems: 'flex-start' },
   hex: { ...typography.support, fontVariant: ['tabular-nums'] },
+  look: {
+    alignItems: 'center',
+    borderRadius: radius.row,
+    flexDirection: 'row',
+    gap: spacing.ms,
+    justifyContent: 'center',
+    minHeight: size.button,
+    paddingHorizontal: spacing.lg,
+  },
+  lookItem: { gap: spacing.xs },
+  lookLabel: { ...typography.button },
+  lookRing: { borderRadius: radius.row + 4, borderWidth: 2, padding: 2 },
   measure: { alignItems: 'center', flexDirection: 'row', gap: spacing.ms },
   pending: { alignItems: 'center', flexDirection: 'row', gap: spacing.sm },
   pendingText: { ...typography.supportStrong },
