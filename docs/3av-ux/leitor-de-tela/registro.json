@@ -1,0 +1,185 @@
+[
+  {
+    "passo": "0 Entrar: abrir",
+    "s": "2.6",
+    "titulos": [
+      "heading \"Entrar\" [level=1]"
+    ],
+    "titulo_pagina": "Entrar · Colete"
+  },
+  {
+    "passo": "1 E-mail",
+    "s": "2.7",
+    "tabs": 1,
+    "chegou": "textbox \"E-mail\"",
+    "paradas": [
+      "textbox \"E-mail\""
+    ]
+  },
+  {
+    "passo": "2 Senha",
+    "s": "2.7",
+    "tabs": 1,
+    "chegou": "textbox \"Senha\"",
+    "paradas": [
+      "textbox \"Senha\""
+    ]
+  },
+  {
+    "passo": "2b Mostrar senha",
+    "s": "2.7",
+    "tabs": 1,
+    "chegou": "button \"Mostrar senha\"",
+    "paradas": [
+      "button \"Mostrar senha\""
+    ]
+  },
+  {
+    "passo": "3a Entrar com senha errada",
+    "s": "2.7",
+    "tabs": 1,
+    "chegou": "button \"Entrar\"",
+    "paradas": [
+      "button \"Entrar\""
+    ]
+  },
+  {
+    "passo": "3a Entrar com senha errada",
+    "s": "6.2",
+    "anuncios": [
+      {
+        "papel": "alert",
+        "texto": "E-mail ou senha incorretos."
+      }
+    ],
+    "foco_depois": "button \"Entrar\""
+  },
+  {
+    "passo": "3b Corrigir a senha",
+    "s": "6.3",
+    "tabs": 2,
+    "chegou": "button \"Entrar\"",
+    "paradas": [
+      "button \"Mostrar senha\"",
+      "button \"Entrar\""
+    ]
+  },
+  {
+    "passo": "3b Corrigir a senha",
+    "s": "9.9",
+    "titulos": [
+      "heading \"Grupos\" [level=1]",
+      "heading \"Racha de Quinta\" [level=2]"
+    ],
+    "titulo_pagina": "Grupos · Colete",
+    "anuncios": [
+      {
+        "papel": "aria-live=polite",
+        "texto": "Carregando com segurança…"
+      },
+      {
+        "papel": "aria-live=polite",
+        "texto": "Carregando com segurança…"
+      }
+    ],
+    "foco_depois": "(nada em foco)"
+  },
+  {
+    "passo": "4 Aba Agenda",
+    "s": "9.9",
+    "tabs": 7,
+    "chegou": "link \"Agenda\"",
+    "paradas": [
+      "link \"Abrir perfil de Igor Santos\"",
+      "button \"Atualizar agora\": Atualizar",
+      "'link \"Ver grupo: Racha de Quinta\"'",
+      "button \"Criar grupo\"",
+      "button \"Entrar com código\"",
+      "link \"Grupos\"",
+      "link \"Agenda\""
+    ]
+  },
+  {
+    "passo": "4 Aba Agenda",
+    "s": "12.5",
+    "url": "/rachas",
+    "titulos": [
+      "heading \"Agenda\" [level=1]",
+      "heading \"Esta semana\" [level=2]",
+      "heading \"Próxima semana\" [level=2]"
+    ],
+    "titulo_pagina": "Agenda · Colete",
+    "foco_depois": "link \"Agenda\""
+  },
+  {
+    "passo": "5 Achar o racha de quinta",
+    "s": "14.5",
+    "tabs": 7,
+    "chegou": "'link \"Ver racha: Arena Ponta Verde, quinta-feira, 3 de dezembro, 20:00–21:30, Grupo Racha de Quinta, 5 de 10 vagas confirmadas\"'",
+    "paradas": [
+      "(nada em foco)",
+      "link \"Abrir perfil de Igor Santos\"",
+      "button \"Atualizar agora\": Atualizar",
+      "button \"Todos\" [pressed]",
+      "button \"Vou jogar\"",
+      "button \"Com vaga\"",
+      "'link \"Ver racha: Arena Ponta Verde, quinta-feira, 3 de dezembro, 20:00–21:30, Grupo Racha de Quinta, 5 de 10 vagas confirmadas\"'"
+    ]
+  },
+  {
+    "passo": "6 Abrir o racha",
+    "s": "19.5",
+    "url": "/rachas/9d56a0ce-db10-42de-8cbe-fcd1b8d266fe",
+    "titulos": [
+      "heading \"Qui, 3 dez\" [level=1]",
+      "heading \"Confirmados\" [level=2]",
+      "heading \"Lista de espera\" [level=2]"
+    ],
+    "titulo_pagina": "Qui, 3 dez · Colete",
+    "foco_depois": "(nada em foco)"
+  },
+  {
+    "passo": "7 Vou jogar",
+    "s": "19.6",
+    "tabs": 5,
+    "chegou": "button \"Vou jogar\"",
+    "paradas": [
+      "button \"Voltar para Agenda\": Agenda",
+      "link \"Abrir perfil de Igor Santos\"",
+      "button \"Atualizar agora\": Atualizar",
+      "button \"Abrir no Google Maps\"",
+      "button \"Vou jogar\""
+    ]
+  },
+  {
+    "passo": "7 Vou jogar",
+    "s": "25.1",
+    "anuncios": [
+      {
+        "papel": "status",
+        "texto": "Presença confirmada. Você está entre os confirmados."
+      }
+    ],
+    "foco_depois": "(nada em foco)"
+  },
+  {
+    "passo": "8 Conferir",
+    "s": "25.1",
+    "trechos": []
+  },
+  {
+    "passo": "9 Desfazer (volta o seed ao estado inicial)",
+    "s": "28.7",
+    "anuncios": [
+      {
+        "papel": "alert",
+        "texto": "Não foi possível falar com o serviço Confira sua conexão e tente novamente. Nenhuma confirmação foi presumida. Tentar de novo"
+      },
+      {
+        "papel": "status",
+        "texto": "Você desistiu do racha."
+      }
+    ],
+    "vou_jogar_de_volta": 1
+  }
+]

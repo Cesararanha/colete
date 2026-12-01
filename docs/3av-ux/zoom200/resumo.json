@@ -1,0 +1,53 @@
+[
+  {
+    "tela": "entrar",
+    "rolagemHorizontal": false,
+    "cortados": [
+      "Colete"
+    ]
+  },
+  {
+    "tela": "criar-conta",
+    "rolagemHorizontal": false,
+    "cortados": [
+      "Colete"
+    ]
+  },
+  {
+    "tela": "404",
+    "rolagemHorizontal": false,
+    "cortados": [
+      "Colete"
+    ]
+  },
+  {
+    "tela": "grupos",
+    "rolagemHorizontal": false,
+    "cortados": []
+  },
+  {
+    "tela": "agenda",
+    "rolagemHorizontal": false,
+    "cortados": []
+  },
+  {
+    "tela": "racha",
+    "rolagemHorizontal": false,
+    "cortados": []
+  },
+  {
+    "tela": "grupo",
+    "rolagemHorizontal": false,
+    "cortados": []
+  },
+  {
+    "tela": "criar-racha",
+    "rolagemHorizontal": false,
+    "cortados": []
+  },
+  {
+    "tela": "perfil",
+    "rolagemHorizontal": false,
+    "cortados": []
+  }
+]

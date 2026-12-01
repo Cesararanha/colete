@@ -1,0 +1,89 @@
+{
+  "pid": "IA-04",
+  "fonte": "simulacao-ia",
+  "perfil": {
+    "nome": "Thiago",
+    "idade": 27,
+    "faixa": "25–34",
+    "joga": "Sim",
+    "organiza": "Não",
+    "resumo": "Vendedor de loja de celular em Maceió, goleiro no racha de terça. Nunca organizou, só confirma presença e paga. Android, uma mão só, muitas vezes no ônibus, pouca paciência, não lê instrução."
+  },
+  "cinco": {
+    "respostas": {
+      "o-que-e": "Um app de grupo de futebol, acho. Chama Colete.",
+      "para-que": "Pra juntar a galera do racha num grupo. Dá pra criar grupo e entrar num.",
+      "lembra": "Aqueles números grandes amarelos, tipo placar, 01 e 05. O botão amarelo de criar grupo. E tinha um 'Racha de Quinta'."
+    },
+    "entendeu": "mais ou menos",
+    "fala": "Colete... é de racha, né? Vi um placarzão amarelo, 01 alguma coisa, não sei se é gol ou o quê. E o botão amarelo de criar grupo. Saquei que é pra grupo de futebol, mas o placar me confundiu."
+  },
+  "ab": {
+    "variante": "B",
+    "x_px": 392,
+    "y_px": 1038,
+    "facilidade": 7,
+    "comentario": "Fácil, o botão amarelo já fala 'Entrar com código'. Nem precisei ler o resto.",
+    "fala": "Ah, tá aqui, ó: 'Entrar com código'. Amarelão. Toquei. Pronto."
+  },
+  "arvore": [
+    {
+      "tarefa": "t1",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Convidar",
+      "fala": "Convite é do grupo, então entro no grupo... 'Convidar', é esse aí."
+    },
+    {
+      "tarefa": "t2",
+      "resultado": "escolheu",
+      "item": "Agenda > Filtro: Com vaga",
+      "fala": "Racha é na agenda. Opa, já tem 'Com vaga' aqui em cima. Massa."
+    },
+    {
+      "tarefa": "t3",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Confirmados e pagamentos",
+      "fala": "Vou no racha de quinta... tem 'Pix do racha' e 'Confirmados e pagamentos'. Pix não, ele pagou em dinheiro. Vou nesse de pagamentos."
+    },
+    {
+      "tarefa": "t4",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Times",
+      "fala": "Abre o racha e vai em 'Times'. Rapidinho."
+    },
+    {
+      "tarefa": "t5",
+      "resultado": "escolheu",
+      "item": "Perfil (sua foto no topo) > Privacidade e conta",
+      "fala": "Isso é sempre na foto, no perfil. 'Privacidade e conta', deve tá lá dentro."
+    },
+    {
+      "tarefa": "t6",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Avaliar jogadores",
+      "fala": "Nota é do jogo, né? Fui no racha... não tem. Volta. Ah, tinha um 'Avaliar jogadores' lá no grupo, vi antes. Esse."
+    },
+    {
+      "tarefa": "t7",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Pix do racha",
+      "fala": "Tem 'Pix do racha' dentro do racha, vou nele. Mas sei lá, se for toda semana vou ter que botar de novo?"
+    }
+  ],
+  "cartoes": {
+    "Convidar amigos": "Grupos",
+    "Criar um racha": "Agenda",
+    "Confirmar que vou jogar": "Agenda",
+    "Sortear os times": "Agenda",
+    "Marcar quem já pagou": "Agenda",
+    "Cadastrar a chave Pix": "Perfil",
+    "Dar nota aos jogadores": "Agenda",
+    "Ver quem está no grupo": "Grupos",
+    "Lista de espera": "Agenda",
+    "Trocar a senha": "Perfil",
+    "Apagar minha conta": "Perfil",
+    "Número da camisa e posição": "Perfil"
+  },
+  "cartoes_comentario": "A chave Pix fiquei na dúvida: é minha, então botei no Perfil, mas lá no app tava dentro do racha. Dar nota também: pra mim é do jogo, então Agenda, mas no app tava no grupo. O resto foi de cara.",
+  "comentario_final": "É de boa, achei as coisas rápido. Só aquele placar amarelo no começo não entendi pra que serve, e umas coisas tipo nota e Pix eu fui procurar no lugar errado primeiro. Pra quem só confirma e paga, tá tranquilo."
+}

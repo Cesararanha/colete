@@ -1,0 +1,89 @@
+{
+  "pid": "IA-06",
+  "fonte": "simulacao-ia",
+  "perfil": {
+    "nome": "Pedro",
+    "idade": 45,
+    "faixa": "35+",
+    "joga": "Sim",
+    "organiza": "Sim",
+    "resumo": "Analista financeiro em Maceió, organiza o racha society da empresa às sextas (20 pessoas, rodízio) numa planilha do Google com abas de presença e pagamento. Android, detalhista, lê tudo antes de tocar, desconfia de app que pede dados e quer saber onde fica o dinheiro."
+  },
+  "cinco": {
+    "respostas": {
+      "o-que-e": "Um app chamado Colete, de grupo. Acho que de futebol, pelo ícone de bola.",
+      "para-que": "Pra organizar grupos, criar um grupo seu. Tinha um grupo lá, Racha de alguma coisa.",
+      "lembra": "Aqueles números grandes no meio, tipo placar, 01/05. Pensei que fosse uma data, primeiro de maio, sei lá. E o botão amarelo de criar grupo."
+    },
+    "entendeu": "mais ou menos",
+    "fala": "Vi que é de grupo e tinha racha no nome, então deve ser de futebol. Mas aquele 01/05 enorme eu não entendi, achei que era data ou placar. Não deu pra saber se tem pagamento."
+  },
+  "ab": {
+    "variante": "B",
+    "x_px": 390,
+    "y_px": 1038,
+    "facilidade": 6,
+    "comentario": "O botão amarelo diz exatamente o que a tarefa pede, e o texto acima explica. Só o 00/05 lá em cima me fez parar: é limite de cinco grupos? Não diz.",
+    "fala": "Deixa eu ler... 'Recebeu um código de um amigo? Entre com ele.' Pronto, é aqui, Entrar com código. Agora, esse 00 de 05 aí em cima, é o quê? Só posso ter cinco grupos? Isso tinha que estar escrito."
+  },
+  "arvore": [
+    {
+      "tarefa": "t1",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Convidar",
+      "fala": "Convite é do grupo, então entro no grupo. Tá aqui, Convidar. Espero que gere um link ou código, não que peça o telefone dele."
+    },
+    {
+      "tarefa": "t2",
+      "resultado": "escolheu",
+      "item": "Agenda > Filtro: Com vaga",
+      "fala": "Racha é data, então Agenda. Opa, tem filtro 'Com vaga'. Esse é direto."
+    },
+    {
+      "tarefa": "t3",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Próximos rachas > Racha de qui, 3 dez > Confirmados e pagamentos",
+      "fala": "Procurei uma parte de pagamentos no grupo e não tem. Fui no racha... 'Confirmados e pagamentos', deve ser aqui. Mas é 'próximos rachas'; se ele me pagou o da semana passada, onde fica? Fiquei na dúvida também com 'Pix do racha', mas ele pagou em dinheiro, não Pix."
+    },
+    {
+      "tarefa": "t4",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Times",
+      "fala": "Já sei que dentro do racha tem Times. Vou pela Agenda que é mais rápido. Times, pronto."
+    },
+    {
+      "tarefa": "t5",
+      "resultado": "escolheu",
+      "item": "Perfil (sua foto no topo) > Privacidade e conta",
+      "fala": "Conta é no perfil, na minha foto. 'Privacidade e conta', é aí. Gostei que tem, quero saber o que eles guardam de mim."
+    },
+    {
+      "tarefa": "t6",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Avaliar jogadores",
+      "fala": "Achei que fosse dentro do racha, depois do jogo. Não tinha. Aí lembrei que vi 'Avaliar jogadores' no grupo. Estranho ficar no grupo e não no jogo que a pessoa jogou."
+    },
+    {
+      "tarefa": "t7",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Pix do racha",
+      "fala": "A chave é minha, então fui no perfil. Não tem nada de Pix lá. Voltei no racha, tem 'Pix do racha'. Vou nesse, mas tenho que cadastrar a chave em todo racha? E quem vê essa chave? Não ficou claro onde fica o dinheiro."
+    }
+  ],
+  "cartoes": {
+    "Convidar amigos": "Grupos",
+    "Criar um racha": "Agenda",
+    "Confirmar que vou jogar": "Agenda",
+    "Sortear os times": "Agenda",
+    "Marcar quem já pagou": "Outro lugar",
+    "Cadastrar a chave Pix": "Perfil",
+    "Dar nota aos jogadores": "Grupos",
+    "Ver quem está no grupo": "Grupos",
+    "Lista de espera": "Agenda",
+    "Trocar a senha": "Perfil",
+    "Apagar minha conta": "Perfil",
+    "Número da camisa e posição": "Perfil"
+  },
+  "cartoes_comentario": "Marcar quem já pagou eu queria num lugar só de pagamentos, tipo a aba da minha planilha, com o mês inteiro, não racha por racha. Por isso botei em Outro lugar. Chave Pix botei no Perfil porque a chave é minha, mas no app estava no racha, e isso me confundiu. Criar racha fiquei entre Grupos e Agenda, fui de Agenda porque racha tem data.",
+  "comentario_final": "É bem organizado, achei quase tudo lendo os nomes. Mas pra trocar minha planilha eu preciso ver o pagamento de todo mundo junto, no mês, e entender direito onde fica essa chave Pix e quem vê. E aquele número grande na tela inicial eu até agora não sei o que é."
+}

@@ -1,0 +1,180 @@
+{
+  "avaliador": "E1",
+  "fonte": "avaliacao-ia",
+  "perfil": "designer de interação sênior",
+  "telas_vistas": [
+    "/entrar (vazio e senha errada)",
+    "/criar-conta (vazio e dados inválidos)",
+    "/esqueci-senha (vazio e e-mail inválido)",
+    "/grupos (dono)",
+    "/grupos/criar (vazio e saída pela aba)",
+    "/grupos/:grupo (dono e jogador, confirmação de Sair do grupo como jogador)",
+    "/grupos/:grupo/membros (dono, menu de ações de um membro)",
+    "/grupos/:grupo/convites (dono, confirmação de revogar)",
+    "/grupos/:grupo/configuracoes (dono e jogador sem permissão)",
+    "/grupos/:grupo/notas (dono e jogador sem permissão)",
+    "/rachas (dono)",
+    "/rachas/:racha1 (dono e jogador)",
+    "/rachas/:racha2 (dono: confirmação de Cancelar racha, de Remover jogador, Sortear times sem confirmados suficientes)",
+    "/criar-racha (vazio, dados inválidos, valor, Fechar com dados preenchidos)",
+    "/perfil (jogador, confirmação de Sair da conta)",
+    "/perfil/senha (jogador)",
+    "/perfil/privacidade (jogador, primeiro passo de Excluir conta)",
+    "/join (jogador: código curto e código inexistente; anônimo sem e com token de convite)",
+    "/xyz (rota inexistente)",
+    "/rachas/:racha1 anônimo, seguido de login"
+  ],
+  "achados": [
+    {
+      "id": "E1-01",
+      "tela": "/xyz (qualquer endereço inexistente)",
+      "heuristica": "9. Ajudar a reconhecer, diagnosticar e se recuperar de erros",
+      "problema": "A rota inexistente mostra a página padrão do framework, em inglês ('Unmatched Route', 'Page could not be found', links 'Go back' e 'Sitemap'), fora da identidade do app, sem barra de abas e sem caminho claro de volta para Grupos ou Agenda. O link 'Sitemap' expõe uma ferramenta de desenvolvimento. Observação: corrigido no PR #112, que ainda não está neste build.",
+      "evidencia": "E1-j-xyz.png: fundo preto, ícone de arquivos com '?', título 'Unmatched Route', URL http://127.0.0.1:4173/xyz e links 'Go back • Sitemap'.",
+      "severidade": 3,
+      "sugestao": "Página 404 própria em português, no tema do app, explicando que o link não existe ou expirou, com botões 'Ir para Grupos' e 'Ir para Agenda' e sem o link de sitemap. (Já endereçado no PR #112.)"
+    },
+    {
+      "id": "E1-02",
+      "tela": "/rachas/:racha1 acessado sem sessão, depois /entrar",
+      "heuristica": "3. Controle e liberdade do usuário",
+      "problema": "Quem abre o link de um racha sem estar logado é mandado para Entrar e, depois do login, cai em /grupos em vez de voltar ao racha que abriu. O caso típico (link do racha colado no grupo do WhatsApp) obriga a pessoa a procurar o racha de novo. O link de convite com token, em contraste, é preservado após o login.",
+      "evidencia": "E1-a-deeplink-login.png: aberta a rota /rachas/:racha1 como anônimo, preenchidos e-mail e senha e tocado o botão Entrar; URL final /grupos.",
+      "severidade": 2,
+      "sugestao": "Guardar a rota de destino antes do redirecionamento e voltar a ela após o login, como já é feito com o convite."
+    },
+    {
+      "id": "E1-03",
+      "tela": "/join#token=... e /join sem sessão (redireciona para /entrar)",
+      "heuristica": "1. Visibilidade do status do sistema",
+      "problema": "Ao abrir um link de convite sem estar logado, a pessoa vê a tela padrão de Entrar sem nenhuma menção ao convite nem ao grupo 'Racha de Quinta'. Um convidado novo não sabe que o convite foi reconhecido nem que deve criar conta para entrar no grupo. O token é preservado depois do login (o jogador logado caiu em /join com o grupo), mas a tela intermediária não comunica isso.",
+      "evidencia": "E1-a-join-token.png: URL /entrar, texto 'Entrar / Use o mesmo e-mail e senha informados no cadastro.', sem nome do grupo ou aviso de convite. E1-a-join-token-login.png: após login, /join mostra 'Racha de Quinta · 8 membros'.",
+      "severidade": 2,
+      "sugestao": "Na tela de Entrar vinda de um convite, mostrar um aviso como 'Você foi convidado para Racha de Quinta. Entre ou crie sua conta para continuar' e destacar 'Criar conta'."
+    },
+    {
+      "id": "E1-04",
+      "tela": "/criar-racha, campo 'Valor por jogador'",
+      "heuristica": "5. Prevenção de erros",
+      "problema": "O campo interpreta os dígitos como centavos. Digitar '25' (pensando em R$ 25) gera R$ 0,25, e esse valor não recebe nenhum aviso ao enviar; os outros campos com erro foram sinalizados, este não. Um valor de cobrança errado chega a todos os jogadores. A máscara ao vivo e a dica '2500 vira R$ 25,00' atenuam, mas o modelo mental comum é digitar reais.",
+      "evidencia": "E1-criar-racha-valor.png: campo 'Valor por jogador' mostrando 'R$ 0,25' sem mensagem de erro, enquanto 'Vagas de linha' mostra 'Informe de 1 a 99 vagas.'",
+      "severidade": 2,
+      "sugestao": "Aceitar a entrada em reais (com vírgula opcional para centavos) ou alertar valores improváveis (por exemplo, abaixo de R$ 2,00: 'Confirma R$ 0,25 por jogador?')."
+    },
+    {
+      "id": "E1-05",
+      "tela": "/rachas/:racha2 (dono), seção Times",
+      "heuristica": "5. Prevenção de erros",
+      "problema": "O botão 'Sortear times' fica ativo e em destaque mesmo quando o sorteio não pode rodar: com 2 confirmados, só depois do toque aparece 'Para 2 times, é preciso ter pelo menos 4 confirmados.'. A tela de notas também avisa que 'o sorteio não roda sem' notas, mas no racha o botão não indica essa pré-condição (só um selo '5 sem nota' separado).",
+      "evidencia": "E1-sortear-sem-nota.png: após tocar 'Sortear times' em racha com 2/10 confirmados aparece a mensagem de mínimo de 4 confirmados; antes do toque o botão estava habilitado (E1-cancelar-racha-confirma.png mostra o botão amarelo ativo).",
+      "severidade": 2,
+      "sugestao": "Mostrar a pré-condição antes do toque (texto abaixo do botão: 'Faltam 2 confirmados' / 'Faltam notas de 5 jogadores' com link para Notas) e deixar o botão desabilitado ou secundário até ela ser atendida."
+    },
+    {
+      "id": "E1-06",
+      "tela": "/grupos/criar",
+      "heuristica": "3. Controle e liberdade do usuário",
+      "problema": "A tela Criar grupo não tem botão de voltar nem de cancelar; a única saída é a barra de abas. Ao sair pela aba com um nome digitado, ele é descartado sem aviso. Criar racha, em contraste, tem 'Fechar' e pergunta 'Descartar as alterações?'.",
+      "evidencia": "E1-grupos-criar.png: cabeçalho só com logo COLETE e avatar, sem seta de voltar. E1-criar-grupo-sair.png: nome 'Pelada X' digitado, toque em Agenda, navegação direta para /rachas sem confirmação. E1-criar-racha-fechar.png: mesma situação em Criar racha mostra 'Descartar as alterações?'.",
+      "severidade": 2,
+      "sugestao": "Adicionar 'Voltar para Grupos' (ou 'Fechar') no cabeçalho, no mesmo padrão de Criar racha, e reaproveitar o aviso de descarte."
+    },
+    {
+      "id": "E1-07",
+      "tela": "/grupos/:grupo/notas (dono) e /grupos/:grupo (jogador, 'Minha nota')",
+      "heuristica": "2. Correspondência entre o sistema e o mundo real",
+      "problema": "A escala de 1 a 5 estrelas não diz o que cada número significa (habilidade? 1 é ruim?) nem que a nota é usada para equilibrar os times. Para o jogador, o bloco 'Minha nota — Você ainda não tem nota neste grupo.' aparece sem explicar quem dá a nota nem para que serve.",
+      "evidencia": "E1-notas-dono.png: cards com botões '☆1 … ☆5' sem rótulo de extremos; texto só 'As notas são privadas neste grupo.' e '8 sem nota — o sorteio não roda sem isso.'. E1-j-grupos--grupo-notas/E1-grupo-jogador.png: 'Minha nota' sem explicação.",
+      "severidade": 2,
+      "sugestao": "Rotular os extremos ('1 = iniciante', '5 = joga muito') e uma linha explicando 'A nota equilibra os times no sorteio'. Para o jogador: 'O organizador dá uma nota de nível para equilibrar os times'."
+    },
+    {
+      "id": "E1-08",
+      "tela": "/grupos/:grupo/configuracoes acessado como jogador",
+      "heuristica": "9. Ajudar a reconhecer, diagnosticar e se recuperar de erros",
+      "problema": "A mensagem de falta de permissão diz 'Volte ao grupo e atualize os dados' e oferece como única ação o botão grande 'Atualizar dados', sugerindo que atualizar resolveria. Para um jogador, atualizar nunca resolve. (Só se chega aqui por URL; o jogador não vê o botão Configurar no grupo, por isso a severidade é baixa.)",
+      "evidencia": "E1-j-grupos--grupo-configuracoes.png: alerta vermelho 'Você precisa ser dono ou organizador ativo para fazer esta ação. Volte ao grupo e atualize os dados.' e botão 'Atualizar dados'.",
+      "severidade": 1,
+      "sugestao": "Mensagem 'Só o dono ou um organizador do grupo pode mudar as configurações.' com ação principal 'Voltar ao grupo', como já é feito em Notas ('Só o dono ou um organizador ativo do grupo dá notas.')."
+    },
+    {
+      "id": "E1-09",
+      "tela": "Navegação de retorno: /grupos/:grupo/membros, /convites, /configuracoes, /notas, /perfil, /perfil/senha, /perfil/privacidade",
+      "heuristica": "4. Consistência e padrões",
+      "problema": "O controle de voltar muda de forma e rótulo entre telas irmãs: 'Racha de Quinta' (Membros), 'Voltar ao grupo' (Convites, Configurações, Notas), 'Voltar' (Perfil), 'Voltar ao perfil' como link no meio do conteúdo (Senha e Privacidade), além de um 'Cancelar' redundante em Trocar senha. Perfil esconde a barra de abas, Trocar senha e Privacidade também. A posição do voltar em Senha/Privacidade fica abaixo do título, não no cabeçalho.",
+      "evidencia": "E1-membros-dono.png ('< Racha de Quinta'), E1-configuracoes-dono.png ('< Voltar ao grupo'), E1-j-perfil.png ('< Voltar'), E1-j-perfil-senha.png ('Voltar ao perfil' abaixo do título, botões 'Enviar código' e 'Cancelar').",
+      "severidade": 1,
+      "sugestao": "Um único padrão de cabeçalho: seta + nome do destino ('< Racha de Quinta', '< Perfil') sempre no topo esquerdo; remover o 'Cancelar' duplicado."
+    },
+    {
+      "id": "E1-10",
+      "tela": "/grupos/:grupo/configuracoes (dono)",
+      "heuristica": "8. Estética e design minimalista",
+      "problema": "O topo de Configurações tem ruído: 'Atualizar dados' como primeiro e maior botão, as linhas soltas 'Racha de Quinta' e 'Dono' sem rótulo, e 'Nome do grupo' repetido como título e como rótulo do campo logo abaixo. A ação mais comum (renomear) fica abaixo da dobra junto com ações críticas (transferir titularidade, apagar grupo) na mesma rolagem.",
+      "evidencia": "E1-configuracoes-dono.png: botão 'Atualizar dados' ocupando a largura, texto 'Racha de Quinta' / 'Dono' sem contexto, título 'Nome do grupo' seguido do rótulo 'Nome do grupo'.",
+      "severidade": 1,
+      "sugestao": "Remover o botão de atualizar (ou trocar por puxar para atualizar), eliminar as linhas soltas e o título duplicado, e separar visualmente uma 'Zona de risco' com Transferir titularidade e Apagar grupo."
+    },
+    {
+      "id": "E1-11",
+      "tela": "/rachas/:racha1 (dono e jogador), cartão Confirmados",
+      "heuristica": "8. Estética e design minimalista",
+      "problema": "O cartão repete a mesma informação três vezes: '5/10', o selo '5 vagas abertas' e a linha '5 vagas' sob a barra.",
+      "evidencia": "E1-racha1-dono.png: cartão 'Confirmados 5/10' com selo '5 vagas abertas' e, abaixo da barra, '5 vagas'.",
+      "severidade": 1,
+      "sugestao": "Manter '5/10' e um único texto ('5 vagas abertas'); usar a linha de baixo para algo novo, como lista de espera ou quem confirmou por último."
+    },
+    {
+      "id": "E1-12",
+      "tela": "/grupos (dono)",
+      "heuristica": "2. Correspondência entre o sistema e o mundo real",
+      "problema": "O placar 'GRUPOS ATIVOS 01 / 05' não explica o que é o 05 (limite de grupos?). O usuário só descobre o limite quando tentar criar o sexto grupo, se descobrir.",
+      "evidencia": "E1-grupos.png: placar estilo flip '01 / 05' sob 'GRUPOS ATIVOS', sem legenda.",
+      "severidade": 1,
+      "sugestao": "Legenda curta: 'Você participa de 1 de até 5 grupos'."
+    },
+    {
+      "id": "E1-13",
+      "tela": "/grupos/:grupo (jogador), confirmação de Sair do grupo",
+      "heuristica": "5. Prevenção de erros",
+      "problema": "A confirmação de sair só pergunta 'Sair de Racha de Quinta?' sem dizer as consequências (perde vaga nos rachas confirmados? precisa de novo convite para voltar?). As outras confirmações do app explicam o efeito (remover jogador, cancelar racha, revogar convite).",
+      "evidencia": "E1-sair-grupo-jogador.png: texto 'Sair de Racha de Quinta?' com botões 'Sair do grupo' e 'Cancelar', sem frase de consequência.",
+      "severidade": 1,
+      "sugestao": "Acrescentar a consequência, por exemplo: 'Você sai dos rachas em que confirmou presença e só volta com um novo convite.' (ajustar à regra real)."
+    },
+    {
+      "id": "E1-14",
+      "tela": "/join (jogador), código incompleto",
+      "heuristica": "9. Ajudar a reconhecer, diagnosticar e se recuperar de erros",
+      "problema": "Ao enviar um código com 5 símbolos, a dica 'Digite os 10 símbolos do código' é substituída pela mensagem genérica 'Digite um código de grupo válido para continuar.', que não diz o que está errado.",
+      "evidencia": "E1-j-join-invalido.png: campo com 'ABC12' e erro 'Digite um código de grupo válido para continuar.'; a dica dos 10 símbolos sumiu.",
+      "severidade": 1,
+      "sugestao": "Mensagem específica: 'O código tem 10 símbolos; você digitou 5.'"
+    },
+    {
+      "id": "E1-15",
+      "tela": "/criar-racha, campos Data, Início e Fim",
+      "heuristica": "7. Flexibilidade e eficiência de uso",
+      "problema": "Data e horários são digitados à mão (DD/MM/AAAA, HH:MM) sem seletor nem atalhos para o caso mais comum (mesmo dia/horário da semana anterior). Com o campo vazio, o erro diz 'Informe uma data válida' em vez de pedir a data. A validação funciona bem (data passada, 31/02, 25:00 e fim antes do início são recusados), mas o esforço de entrada para um racha semanal é alto.",
+      "evidencia": "E1-criar-racha.png: campos com placeholder 'DD/MM/AAAA' e 'HH:MM'. E1-criar-racha-invalido.png: 'A data não pode ser anterior a hoje' e 'O horário final precisa ser depois do início'.",
+      "severidade": 1,
+      "sugestao": "Seletor nativo de data e hora, sugestão 'Mesmo horário do último racha (qui, 20:00–21:30)' e mensagem 'Informe a data' para campo vazio."
+    }
+  ],
+  "pontos_fortes": [
+    "Ações destrutivas têm confirmação no próprio contexto e explicam a consequência: 'Cancelar racha de Qui, 10 dez? O app não devolve dinheiro…' (com 'Voltar' como saída), 'Remover Bruno Costa? A vaga passa para a primeira pessoa na espera…' (Confirmar remoção / Cancelar), 'Revogar este convite? O código e o link deixarão de funcionar.', e Excluir conta com resumo e caixa de confirmação obrigatória. Criar racha pergunta 'Descartar as alterações?' ao fechar com dados (E1-cancelar-racha-confirma.png, E1-remover-confirma.png, E1-revogar-confirma.png, E1-j-excluir-passo1.png, E1-criar-racha-fechar.png).",
+    "Validação de formulários específica e acionável: o foco vai para o primeiro campo com erro, cada campo diz o formato ou faixa esperada, e regras de negócio são checadas (data passada, fim antes do início, senhas diferentes, e-mail incompleto). No login com senha errada, o e-mail digitado é mantido e a mensagem não revela qual dado está errado (E1-criar-racha-vazio.png, E1-a-criar-conta-senhas.png, E1-a-entrar-errado.png).",
+    "Boa visibilidade de estado e de restrições: 'Atualizado às 19:41' com botão Atualizar nas listas, botão 'Sair do grupo' desabilitado para o dono com a explicação 'Transfira a titularidade primeiro para sair deste grupo.', a seta de voltar indica o destino real conforme a origem (racha aberto a partir do grupo mostra '< Grupos'), e o token do convite sobrevive ao login (E1-grupo-dono.png, E1-grupo-para-racha.png, E1-a-join-token-login.png)."
+  ],
+  "nao_verificado": [
+    "Fluxo de 'Vou jogar' (confirmar presença), lista de espera e o que o jogador vê de pagamento/Pix depois de confirmar: não executado para não alterar o seed.",
+    "Sortear times com pré-condições atendidas (racha 1, 5 confirmados, sem notas): não tocado para não gerar times nos dados compartilhados.",
+    "Marcar pago e se há como desfazer; dar notas (1–5) e se salvam na hora: alteram dados.",
+    "Transferir titularidade ('Escolher <membro>'), Promover a organizador, Expulsar membro e Apagar grupo: não tocados, então não sei se há confirmação nessas ações.",
+    "Regenerar convite, Enviar código de troca de senha e de recuperação, Gerar export: não executados.",
+    "Ler QR do convite (câmera), Abrir no Google Maps, Buscar endereço e Ícone do grupo.",
+    "Cadastro completo com código por e-mail e se o convite sobrevive ao fluxo de criar conta (só verifiquei com login de conta existente).",
+    "Filtros da Agenda ('Vou jogar', 'Com vaga'): não exercitados.",
+    "Telas acima da dobra só: o script captura apenas a área visível de 390x844; o restante foi avaliado pelo texto e pela lista de controles devolvidos."
+  ]
+}

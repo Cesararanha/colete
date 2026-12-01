@@ -1,0 +1,89 @@
+{
+  "pid": "IA-05",
+  "fonte": "simulacao-ia",
+  "perfil": {
+    "nome": "Renata",
+    "idade": 33,
+    "faixa": "25–34",
+    "joga": "Não",
+    "organiza": "Não",
+    "resumo": "Enfermeira em plantão de 12h, Maceió, usa iPhone (banco, saúde, Instagram). Não joga racha; o marido joga e reclama da bagunça da lista no WhatsApp. Nunca usou app de esporte. Lê com atenção, é cuidadosa, testa pensando em ajudar o marido."
+  },
+  "cinco": {
+    "respostas": {
+      "o-que-e": "Um app chamado Colete, de grupos. Acho que é de futebol, porque tinha uma bolinha num grupo chamado Racha de Quinta.",
+      "para-que": "Pra juntar o pessoal do racha num grupo, acho. Dá pra criar grupo, tinha um botão amarelo grandão de criar grupo.",
+      "lembra": "Uns números grandes amarelos tipo relógio ou placar, 01 / 05, o nome Colete, o botão amarelo Criar grupo e o Racha de Quinta."
+    },
+    "entendeu": "mais ou menos",
+    "fala": "Hum, é de grupo de futebol, né? Tinha Racha de Quinta, igual o do meu marido. Mas aqueles números grandes eu não entendi, parecia um relógio, uma contagem. Achei que era hora de alguma coisa."
+  },
+  "ab": {
+    "variante": "A",
+    "x_px": 390,
+    "y_px": 1270,
+    "facilidade": 6,
+    "comentario": "Primeiro li o quadrado do meio, que fala 'entre com um código de convite', aí procurei e achei o Entrar com código embaixo. O botão Criar grupo chama mais atenção, quase cliquei nele, mas eu não quero criar, quero entrar no do amigo.",
+    "fala": "Aqui ó, 'Entrar com código'. Ele me mandou o código, então é aqui. Só ficou meio escondidinho lá embaixo, meio apagado, achei que nem era botão."
+  },
+  "arvore": [
+    {
+      "tarefa": "t1",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Convidar",
+      "fala": "Se é o meu grupo, eu entro nele e procuro convidar. Tá aqui, Convidar. Fácil."
+    },
+    {
+      "tarefa": "t2",
+      "resultado": "escolheu",
+      "item": "Agenda > Filtro: Com vaga",
+      "fala": "Racha é data, então Agenda. Ah, tem 'Com vaga' aqui, é isso."
+    },
+    {
+      "tarefa": "t3",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Próximos rachas > Racha de qui, 3 dez > Confirmados e pagamentos",
+      "fala": "Racha de quinta... o grupo também chama Racha de Quinta, fiquei confusa se é o grupo ou o dia. Pensei em Membros, porque o Bruno é uma pessoa, mas fui no racha mesmo. 'Confirmados e pagamentos', acho que é aí que marco que ele pagou."
+    },
+    {
+      "tarefa": "t4",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Times",
+      "fala": "Vou direto no racha do dia pela Agenda. Times. Dividir os times deve ser aí, né? Não sei se ele sorteia ou se eu que separo."
+    },
+    {
+      "tarefa": "t5",
+      "resultado": "escolheu",
+      "item": "Perfil (sua foto no topo) > Privacidade e conta",
+      "fala": "Isso é coisa da minha conta, então na minha foto. 'Privacidade e conta', igual no app do banco. Deve estar aí."
+    },
+    {
+      "tarefa": "t6",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Avaliar jogadores",
+      "fala": "Eu lembro que vi 'Avaliar jogadores' dentro do grupo. 'Minha nota' acho que é a nota que deram pra mim. Então é Avaliar."
+    },
+    {
+      "tarefa": "t7",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Pix do racha",
+      "fala": "Chave Pix é minha, então fui no meu perfil, mas lá só tem editar perfil, senha... não tem Pix. Aí lembrei que no racha tinha 'Pix do racha'. Mas tenho que colocar a chave toda vez em cada racha? Achei estranho."
+    }
+  ],
+  "cartoes": {
+    "Convidar amigos": "Grupos",
+    "Criar um racha": "Agenda",
+    "Confirmar que vou jogar": "Agenda",
+    "Sortear os times": "Agenda",
+    "Marcar quem já pagou": "Agenda",
+    "Cadastrar a chave Pix": "Perfil",
+    "Dar nota aos jogadores": "Grupos",
+    "Ver quem está no grupo": "Grupos",
+    "Lista de espera": "Agenda",
+    "Trocar a senha": "Perfil",
+    "Apagar minha conta": "Perfil",
+    "Número da camisa e posição": "Perfil"
+  },
+  "cartoes_comentario": "Chave Pix eu botei em Perfil porque no banco a chave é minha, de mim, mas no app vi que ficava no racha, aí fiquei na dúvida. Criar um racha também: pensei em Grupos, mas racha é um dia marcado, então Agenda. Marcar quem pagou podia ser Grupos também. E 'Sortear os times' eu nem sabia que sorteava.",
+  "comentario_final": "Pro meu marido acho que ia ajudar muito, bem melhor que aquela lista bagunçada no WhatsApp. Achei organizado, os nomes são fáceis. Só aqueles números grandes no começo eu não entendi pra que servem, e me perdi um pouco com o grupo ter o mesmo nome do racha. E a chave Pix eu procuraria no meu perfil."
+}

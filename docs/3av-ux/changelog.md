@@ -17,6 +17,7 @@ Fonte: PRs mergeados no GitHub depois da apresentação. PRs só de teste, CI e 
 | 19/11 | #99, #100 | Pix manual: valor, botão "Copiar código Pix", QR e aviso para conferir o recebedor no banco | Dar ao jogador um jeito de pagar direto no app, sem pedir a chave ao organizador |
 | 19/11 | #103 | O formulário do primeiro acesso não joga mais o texto digitado no campo errado depois de um erro | Defeito: depois de corrigir a camisa, um foco atrasado voltava para ela e o apelido digitado ia para o campo errado |
 | 30/11 | (novo) | Página 404 amigável, com "Ir para os grupos" e "Ver a agenda" | Link quebrado caía numa tela em inglês sem saída |
+| 30/11 | #114 (rascunho) | Legenda no placar de Grupos; "Entrar com código" como botão principal no Grupos vazio; "Remover" discreto no racha; vagas sem repetição; aviso de convite em Entrar e Criar conta; legenda das notas; motivo do sorteio antes do toque | Problemas apontados pela avaliação simulada por IA (`avaliacao-ia/`), incluindo o vencedor do teste A/B. Prints em `prints/depois-*.png` |
 
 ## Base e documentação
 

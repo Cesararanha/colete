@@ -1,0 +1,205 @@
+{
+  "avaliador": "E3",
+  "fonte": "avaliacao-ia",
+  "perfil": "designer de conteúdo e produto",
+  "telas_vistas": [
+    "/entrar (vazio, senha errada) - anônimo",
+    "/criar-conta (vazio, dados inválidos) - anônimo",
+    "/esqueci-senha - anônimo",
+    "/join e /join#token=... - anônimo (redireciona para /entrar)",
+    "/xyz (rota inexistente) - anônimo",
+    "/grupos - dono e jogador",
+    "/grupos/criar (inicial e vazio) - dono",
+    "/grupos/:grupo - dono (topo e rolado) e jogador",
+    "/grupos/:grupo/membros (com menu de ações aberto) - dono",
+    "/grupos/:grupo/convites (topo e rolado) - dono",
+    "/grupos/:grupo/configuracoes (topo e rolado) - dono e jogador",
+    "/grupos/:grupo/notas - dono e jogador",
+    "/rachas (Agenda) - dono e jogador",
+    "/rachas/:racha1 - dono (topo e duas rolagens) e jogador (topo e rolado)",
+    "/rachas/:racha2 - jogador",
+    "/criar-racha (inicial, vazio, valor digitado) - dono",
+    "/perfil (leitura e modo Editar, sem salvar) - jogador",
+    "/perfil/senha - jogador",
+    "/perfil/privacidade - jogador",
+    "/join (código inválido) - jogador"
+  ],
+  "achados": [
+    {
+      "id": "E3-01",
+      "tela": "/xyz (qualquer endereço inexistente)",
+      "heuristica": "2. Correspondência entre o sistema e o mundo real",
+      "problema": "A página de endereço inexistente é a tela padrão do framework, em inglês e fora da identidade do Colete: 'Unmatched Route', 'Page could not be found.', a URL técnica crua e os links 'Go back' e 'Sitemap'. Para quem joga racha, 'Sitemap' não significa nada e não há caminho claro para Grupos ou Agenda. Também viola a 9 (o erro não diz o que fazer).",
+      "evidencia": "E3-404.png: fundo preto sem a marca, título grande 'Unmatched Route', texto 'Page could not be found.', 'http://127.0.0.1:4173/xyz' e links azuis 'Go back • Sitemap'.",
+      "severidade": 3,
+      "sugestao": "Tela 404 própria, em português e no visual do app: 'Essa página não existe ou o link expirou.' com botão principal 'Ir para meus grupos' (ou 'Entrar', se a pessoa não estiver logada). Remover o Sitemap e a URL técnica."
+    },
+    {
+      "id": "E3-02",
+      "tela": "/criar-racha, campo 'Valor por jogador'",
+      "heuristica": "2. Correspondência entre o sistema e o mundo real",
+      "problema": "O campo de dinheiro trabalha em centavos. Quem digita '15' querendo R$ 15 recebe R$ 0,15. A dica 'Só números: 2500 vira R$ 25,00.' mostra que o usuário precisa pensar como o sistema, não como fala ('é 15 conto'). O erro passa fácil porque R$ 0,15 é maior que zero e a validação aceita. Também afeta a 5 (prevenção de erros).",
+      "evidencia": "E3-criar-racha-valor.png: depois de preencher '15', o campo mostra 'R$ 0,15', com a dica 'Só números: 2500 vira R$ 25,00.' logo abaixo.",
+      "severidade": 3,
+      "sugestao": "Interpretar o que a pessoa digita como reais: '15' vira R$ 15,00 e '12,50' vira R$ 12,50. Se mantiver a máscara, alertar valores improváveis (abaixo de R$ 2 ou acima de R$ 100 por jogador) antes de criar o racha."
+    },
+    {
+      "id": "E3-03",
+      "tela": "/rachas/:racha1 (visão do dono), lista Confirmados",
+      "heuristica": "8. Estética e design minimalista",
+      "problema": "Cada jogador confirmado tem um botão 'Remover' vermelho de largura total, maior e mais chamativo que 'Marcar pago', que é o que o organizador faz toda semana. Com 5 confirmados são 5 faixas vermelhas; com 10 ou 20 a lista vira uma parede de botões destrutivos, e o toque errado fica fácil. Também pesa na 5 (prevenção de erros) e na 7 (eficiência).",
+      "evidencia": "E3-racha1-dono-r700.png e E3-racha1-dono-r1400.png: cada cartão (Bruno, Diego, Felipe, Gustavo, Henrique) tem 'Marcar pago' pequeno e, embaixo, 'Remover' em vermelho com 326 px de largura.",
+      "severidade": 3,
+      "sugestao": "Deixar 'Marcar pago' (ou um seletor pago/não pagou) como ação principal da linha e levar 'Remover' para um menu '...' ou deslizar, como já é feito na tela de Membros. Linha compacta: nome, chip de pagamento e menu."
+    },
+    {
+      "id": "E3-04",
+      "tela": "/join#token=... aberto sem login (link de convite)",
+      "heuristica": "1. Visibilidade do status do sistema",
+      "problema": "Quem recebe o link do convite no WhatsApp e ainda não tem conta cai na tela genérica de Entrar, sem nenhuma menção ao convite, ao grupo ou ao que é o Colete. A pessoa não sabe que precisa criar conta para entrar no racha, nem se o link funcionou. A tela de Entrar também não explica o app em lugar nenhum. Afeta a 10 (ajuda no primeiro uso).",
+      "evidencia": "E3-join-link-anonimo.png: a URL vira /entrar e a tela mostra apenas 'Entrar / Use o mesmo e-mail e senha informados no cadastro.', igual a E3-entrar.png. Não aparece nome de grupo nem aviso de convite.",
+      "severidade": 3,
+      "sugestao": "Ao chegar por convite sem login, mostrar uma faixa 'Você foi convidado para um grupo. Crie sua conta ou entre para participar.' com 'Criar conta' como ação principal, e manter o convite para depois do cadastro. Na tela de Entrar, uma linha dizendo o que é o app: 'Organize o racha da semana: quem vai, quem pagou e os times.'"
+    },
+    {
+      "id": "E3-05",
+      "tela": "/criar-racha",
+      "heuristica": "7. Flexibilidade e eficiência de uso",
+      "problema": "O racha é semanal, sempre no mesmo lugar e horário, mas o formulário começa vazio: data, início, fim, local, vagas e valor precisam ser digitados toda semana. Não achei 'repetir o último racha' ou 'duplicar' na tela do racha (o dono só vê 'Editar'). O grupo é o único campo preenchido.",
+      "evidencia": "E3-criar-racha.png: Data 'DD/MM/AAAA', Início e Fim 'HH:MM' e Nome do local vazios, mesmo com o grupo já tendo rachas na 'Arena Ponta Verde' às 20:00. O texto de /rachas/:racha1 (dono) não tem nenhuma opção de repetir.",
+      "severidade": 3,
+      "sugestao": "Preencher local, horário, vagas e valor com os do último racha do grupo e sugerir a mesma data na semana seguinte. Opcional: botão 'Criar o da próxima semana' no racha encerrado ou na tela do grupo."
+    },
+    {
+      "id": "E3-06",
+      "tela": "/rachas/:racha1 (visão do jogador)",
+      "heuristica": "1. Visibilidade do status do sistema",
+      "problema": "O jogador vê 'R$ 150,00 por jogador', mas não vê como pagar nem se já pagou. Na visão do dono o app diz 'Sem Pix cadastrado. Os jogadores veem «pague ao organizador».', só que essa frase não aparece em lugar nenhum da tela do jogador. O que o dono foi avisado que o jogador vê não bate com o que o jogador vê de fato. Afeta também a 4 (consistência).",
+      "evidencia": "E3-racha1-dono-r1400.png: seção 'Pix do racha' com o aviso. E3-racha1-jogador.png e E3-racha1-jogador-r700.png: só valor, Vou jogar, Confirmados e Lista de espera; não há seção de pagamento nem o texto 'pague ao organizador'.",
+      "severidade": 2,
+      "sugestao": "Na tela do jogador, um bloco 'Pagamento' com o Pix (ou 'Pague ao organizador, Rafael Lima') e a situação dele ('Você ainda não pagou' / 'Pago'), visível depois de confirmar presença."
+    },
+    {
+      "id": "E3-07",
+      "tela": "/grupos/:grupo/notas e /grupos/:grupo (Minha nota)",
+      "heuristica": "10. Ajuda e documentação",
+      "problema": "As notas de 1 a 5 não têm legenda: o que vale 1 e o que vale 5? Não diz que servem para equilibrar os times no sorteio, a não ser pelo alerta '8 sem nota — o sorteio não roda sem isso.'. Na tela do grupo, o jogador vê 'Minha nota' sem saber para que serve nem quem vê, o que é sensível entre amigos ('quem me deu 2?').",
+      "evidencia": "E3-notas-dono.png: cartões com '☆1 ☆2 ☆3 ☆4 ☆5' sem legenda e 'As notas são privadas neste grupo.'. E3-grupo-jogador.png e E3-grupo-dono-r.png: seção 'Minha nota' com 'Você ainda não tem nota neste grupo.' e nenhuma explicação.",
+      "severidade": 2,
+      "sugestao": "Uma linha acima das estrelas: 'Nota de nível, usada só para equilibrar os times no sorteio. 1 = iniciante, 5 = craque.' Em 'Minha nota', explicar quem dá a nota e quem pode vê-la."
+    },
+    {
+      "id": "E3-08",
+      "tela": "/perfil/privacidade",
+      "heuristica": "2. Correspondência entre o sistema e o mundo real",
+      "problema": "A tela fala a língua do sistema e do jurídico, não a de quem usa: 'Gerar export', 'Nenhum export ativo', 'histórico dos seus exports', 'provedores de acesso', 'aceites de políticas', 'Somente leitura. Nenhum vínculo é alterado aqui.', 'anonimizados', 'titular de grupo', 'caso financeiro em aberto'. São blocos longos que pouca gente vai entender. Também pesa na 8.",
+      "evidencia": "E3-perfil-privacidade.png e o texto capturado da tela: botão 'Gerar export', cartão 'Nenhum export ativo / Gere um export para receber seus dados.' e quatro parágrafos sobre exclusão de conta.",
+      "severidade": 2,
+      "sugestao": "Trocar 'export' por 'cópia dos seus dados' ('Pedir cópia dos meus dados'), 'titular' por 'dono', 'caso financeiro em aberto' por 'pagamento pendente'. Resumir a exclusão em 2 ou 3 frases e deixar o detalhe num 'Saiba mais'."
+    },
+    {
+      "id": "E3-09",
+      "tela": "/grupos/:grupo/configuracoes, /grupos/:grupo/convites, /grupos/:grupo/membros",
+      "heuristica": "2. Correspondência entre o sistema e o mundo real",
+      "problema": "As telas de gestão usam um registro burocrático e técnico: 'Transferir titularidade', 'Regenerar convite', 'Revogar convite', '93 usos restantes', 'Um novo código e link substituem os anteriores. Prazo e usos restantes são preservados.', 'Promover a organizador'. O papel de 'organizador' aparece em várias telas sem explicação do que ele pode fazer.",
+      "evidencia": "E3-config-dono.png: título 'Transferir titularidade'. E3-convites-dono-r.png: botões 'Regenerar convite' e 'Revogar convite'. E3-membros-dono-acoes.png e o texto do menu: 'Promover a organizador', 'Expulsar'.",
+      "severidade": 2,
+      "sugestao": "'Passar o grupo para outra pessoa', 'Gerar novo código', 'Desativar convite', 'Pode ser usado mais 93 vezes'. No menu de membro, explicar numa linha: 'Organizador cria rachas, dá notas e marca pagamentos.'"
+    },
+    {
+      "id": "E3-10",
+      "tela": "/rachas/:racha1 (dono e jogador), topo",
+      "heuristica": "8. Estética e design minimalista",
+      "problema": "O topo do racha repete a mesma informação três vezes ('5/10', o chip '5 vagas abertas' e a legenda '5 vagas'), mostra um parágrafo sobre privacidade do Google Maps e, nos confirmados, repete 'Posição não informada' em todas as linhas. Para o jogador, a lista de quem vai (o que ele quer ver) começa abaixo da primeira tela.",
+      "evidencia": "E3-racha1-jogador.png: bloco 'Confirmados 5/10' + chip '5 vagas abertas' + '5 vagas'; texto 'Abre o Google Maps fora do Colete. Ele recebe só a busca pelo local do racha, e só quando você toca aqui.'; o título 'Confirmados' só aparece no rodapé, em y≈740. E3-racha1-jogador-r700.png: 'Posição não informada' nas 5 linhas.",
+      "severidade": 2,
+      "sugestao": "Manter só '5/10' e '5 vagas abertas'; reduzir o aviso do Maps a um ícone de link externo; esconder a posição quando não foi informada."
+    },
+    {
+      "id": "E3-11",
+      "tela": "/grupos",
+      "heuristica": "8. Estética e design minimalista",
+      "problema": "O placar decorativo 'GRUPOS ATIVOS 01 / 05' ocupa cerca de 1/7 da tela e insinua um limite de 5 grupos que não é explicado em lugar nenhum. Quem tem um grupo só ganha um número grande que não ajuda a decidir nada; a lista de grupos, que é o que importa, fica empurrada para baixo. Afeta a 10 (o limite não é explicado).",
+      "evidencia": "E3-grupos-dono.png: bloco grande com '0 1 / 0 5' em letras de placar, acima de 'Atualizado às 19:41 / Atualizar' e do único cartão 'Racha de Quinta'.",
+      "severidade": 2,
+      "sugestao": "Trocar por um texto pequeno ('1 de 5 grupos') só quando o limite estiver perto, com uma linha explicando o limite, ou remover. Levar o próximo racha para o topo da tela."
+    },
+    {
+      "id": "E3-12",
+      "tela": "/rachas (Agenda), cartões",
+      "heuristica": "1. Visibilidade do status do sistema",
+      "problema": "Os cartões da Agenda não dizem se eu estou dentro do racha ('Você vai' / 'Você ainda não confirmou' / 'Na lista de espera') nem o valor. O jogador precisa abrir cada racha para saber a própria situação, o que é a pergunta mais comum da semana. Afeta a 7 (eficiência). O filtro 'Vou jogar' ajuda em parte.",
+      "evidencia": "E3-agenda-jogador.png: os dois cartões mostram grupo, local, horário, '5 vagas abertas' e '5/10'. Igor não está confirmado em nenhum, e nada no cartão diz isso.",
+      "severidade": 2,
+      "sugestao": "Um chip de status pessoal em cada cartão ('Você vai', 'Confirme sua vaga', 'Na espera') e, de preferência, um botão 'Vou jogar' direto no cartão."
+    },
+    {
+      "id": "E3-13",
+      "tela": "/grupos/:grupo/configuracoes (dono)",
+      "heuristica": "8. Estética e design minimalista",
+      "problema": "A tela abre com 'Atualizar dados' em destaque (largura total). O nome sugere 'salvar alterações', mas o botão só recarrega a tela. Há rótulos soltos ('Racha de Quinta', 'Dono') sem contexto, o título 'Nome do grupo' repetido como rótulo do campo e sete botões largos 'Escolher Fulano' para uma ação rara e definitiva (passar o grupo). 'Visibilidade das notas' não explica o que cada opção muda.",
+      "evidencia": "E3-config-dono.png: 'Atualizar dados' no topo, depois 'Racha de Quinta' / 'Dono' / título 'Nome do grupo' / rótulo 'Nome do grupo'. E3-config-dono-r.png: lista de botões 'Escolher Diego Souza'... 'Escolher João Pedro' e o seletor 'Privadas | Visíveis aos membros' sem descrição.",
+      "severidade": 2,
+      "sugestao": "Tirar 'Atualizar dados' do topo (ou usar puxar para atualizar); remover os rótulos soltos; mostrar 'Passar o grupo para outra pessoa' como uma linha que abre um seletor; explicar 'Visíveis aos membros: cada jogador vê as notas de todos'."
+    },
+    {
+      "id": "E3-14",
+      "tela": "/perfil (modo Editar) e listas de confirmados",
+      "heuristica": "2. Correspondência entre o sistema e o mundo real",
+      "problema": "O vocabulário de futebol do perfil não é o da pelada: 'Perna dominante: Esquerda / Direita / As duas' em vez de 'Pé: destro / canhoto / ambidestro', e 'Defensor' em vez de 'Zagueiro/Lateral'. O apelido existe no perfil, mas as listas mostram só o nome completo; no racha, todo mundo se chama pelo apelido.",
+      "evidencia": "Texto de E3-perfil-editar.png: 'Posição preferida: Goleiro, Defensor, Meio-campista, Atacante' e 'Perna dominante: Esquerda, Direita, As duas'. E3-perfil-jogador.png: cartões 'Perna' e 'Sem apelido'.",
+      "severidade": 1,
+      "sugestao": "'Pé: Destro / Canhoto / Os dois'; 'Zagueiro', 'Lateral', 'Volante/Meia', 'Atacante', 'Goleiro'. Quando houver apelido, mostrá-lo como nome principal nas listas."
+    },
+    {
+      "id": "E3-15",
+      "tela": "/rachas/:racha1 (dono) e /join",
+      "heuristica": "2. Correspondência entre o sistema e o mundo real",
+      "problema": "Pequenos deslizes de linguagem: aspas angulares «pague ao organizador», que não são a convenção no Brasil, e 'Digite os 10 símbolos do código', em que 'símbolos' faz pensar em #, @ etc., quando o código só tem letras e números.",
+      "evidencia": "E3-racha1-dono-r1400.png: 'Os jogadores veem «pague ao organizador».' Texto de E3-join-jogador.png: 'Digite os 10 símbolos do código. Espaços e hífen são aceitos.'",
+      "severidade": 1,
+      "sugestao": "Usar aspas comuns (\"pague ao organizador\") e escrever 'Digite as 10 letras e números do código'."
+    },
+    {
+      "id": "E3-16",
+      "tela": "/perfil/senha, /perfil/privacidade versus as demais telas internas",
+      "heuristica": "4. Consistência e padrões",
+      "problema": "Na maioria das telas, o voltar fica no canto superior esquerdo ('Agenda', 'Grupos', 'Voltar ao grupo', 'Voltar'). Em Trocar senha e Privacidade, o topo mostra a marca 'COLETE' e o voltar vira um link 'Voltar ao perfil' abaixo do título. Na tela do grupo, os membros aparecem como avatares recolhidos para o dono e como lista completa, com o selo 'Jogador' repetido 7 vezes, para o jogador.",
+      "evidencia": "E3-perfil-privacidade.png: 'COLETE' no topo e '← Voltar ao perfil' abaixo do subtítulo. E3-perfil-jogador.png: '< Voltar' no topo. E3-grupo-dono.png versus E3-grupo-jogador.png: seção Membros diferente.",
+      "severidade": 1,
+      "sugestao": "Usar o mesmo cabeçalho com voltar no canto superior esquerdo em todas as subtelas e a mesma apresentação de membros para os dois papéis (o selo só para Dono/Organizador)."
+    },
+    {
+      "id": "E3-17",
+      "tela": "/grupos/:grupo/configuracoes (jogador)",
+      "heuristica": "9. Ajudar a reconhecer, diagnosticar e recuperar erros",
+      "problema": "O jogador que chega às configurações lê 'Você precisa ser dono ou organizador ativo para fazer esta ação. Volte ao grupo e atualize os dados.' e vê um botão grande 'Atualizar dados'. A mensagem sugere que recarregar resolve, mas o bloqueio é de papel: atualizar não muda nada. O subtítulo 'Altere o nome e transfira a titularidade do grupo.' continua visível, prometendo o que ele não pode fazer.",
+      "evidencia": "Texto de E3-config-jogador.png: título, subtítulo de ações de dono, a mensagem citada e o botão 'Atualizar dados' (350x56).",
+      "severidade": 1,
+      "sugestao": "'Só o dono ou um organizador mexe nas configurações. Peça ao Rafael Lima se precisar mudar algo.' com o botão 'Voltar ao grupo' no lugar de 'Atualizar dados'."
+    },
+    {
+      "id": "E3-18",
+      "tela": "/entrar",
+      "heuristica": "8. Estética e design minimalista",
+      "problema": "O logotipo em placar ocupa o topo e o subtítulo 'Use o mesmo e-mail e senha informados no cadastro.' não acrescenta nada, enquanto falta a única frase útil para um visitante: o que é o Colete.",
+      "evidencia": "E3-entrar.png: bloco 'C O L E T E' em letras de placar, título 'Entrar' e o subtítulo citado; nenhuma descrição do app.",
+      "severidade": 1,
+      "sugestao": "Trocar o subtítulo por uma linha de proposta ('Lista, pagamento e times do seu racha num lugar só') e reduzir o logotipo."
+    }
+  ],
+  "pontos_fortes": [
+    "As mensagens de erro de formulário estão em português claro, perto do campo, e dizem o que fazer: 'Digite um e-mail completo, como nome@exemplo.com.', 'Informe uma data válida no formato DD/MM/AAAA.', 'Digite a mesma senha nos dois campos.', 'E-mail ou senha incorretos.' (E3-entrar-erro.png, E3-criar-conta-invalido.png, E3-criar-racha-vazio.png).",
+    "O vocabulário central é o do racha: 'racha', 'Vou jogar', 'vagas abertas', 'Lista de espera', 'Sortear times', '2/3/4 times'. A Agenda separa 'Esta semana' e 'Próxima semana' e mostra dia da semana e data grandes, como num calendário de parede (E3-agenda-jogador.png, E3-racha1-dono-r1400.png).",
+    "Ações bloqueadas explicam o motivo e o caminho: 'Sair do grupo' desabilitado com 'Transfira a titularidade primeiro para sair deste grupo.'; o alerta '8 sem nota — o sorteio não roda sem isso.' antecipa por que o sorteio falharia; o botão 'Criar grupo e ver convite' diz o que acontece em seguida (E3-grupo-dono-r.png, E3-notas-dono.png, E3-criar-grupo.png)."
+  ],
+  "nao_verificado": [
+    "Ações que mudam o seed (Vou jogar, Marcar pago, Remover, Sortear times, Cancelar racha, salvar perfil, trocar senha) não foram executadas, então não vi mensagens de sucesso, desfazer nem confirmações.",
+    "O filtro 'Vou jogar' da Agenda não foi testado: o clique foi bloqueado pela proteção do ambiente de avaliação, porque o mesmo rótulo confirma presença na tela do racha.",
+    "Convite com token real sem login: testei só um token falso. Não sei se, com token válido, a tela mostraria o grupo nem se o convite é retomado depois do cadastro (E3-04 parte do que se viu com o token falso).",
+    "O valor 'R$ 150,00 por jogador' do seed parece alto para um racha. Pode ser dado fictício ou efeito do campo em centavos (E3-02); não deu para saber pela interface.",
+    "Não encontrei nas telas visitadas nenhuma central de ajuda, FAQ ou tour de primeiro uso; posso não ter visto alguma ajuda contextual que só aparece em outros estados (grupo sem racha, conta nova).",
+    "Se o apelido substitui o nome nas listas não foi verificado, porque nenhum jogador do seed tem apelido.",
+    "Só modo escuro e 390 px foram vistos; o tema claro não foi avaliado."
+  ]
+}

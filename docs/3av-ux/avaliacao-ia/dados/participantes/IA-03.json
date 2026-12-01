@@ -1,0 +1,89 @@
+{
+  "pid": "IA-03",
+  "fonte": "simulacao-ia",
+  "perfil": {
+    "nome": "Givaldo",
+    "idade": 58,
+    "faixa": "35+",
+    "joga": "Sim",
+    "organiza": "Não",
+    "resumo": "Aposentado dos Correios, Maceió. Joga a pelada dos coroas no sábado de manhã, quem organiza é o genro. Android com fonte aumentada, usa WhatsApp, YouTube e app do banco com ajuda da filha. Lê devagar e ao pé da letra, tem medo de apertar errado e estranha palavras em inglês e termos de informática."
+  },
+  "cinco": {
+    "respostas": {
+      "o-que-e": "Acho que é um aplicativo de grupo... de futebol? Apareceu 'Grupos' grandão em cima.",
+      "para-que": "Pra criar grupo, tinha um botão amarelo 'Criar grupo'. Fora isso não sei dizer, passou rápido.",
+      "lembra": "Aqueles números amarelos grandes, tipo placar de relógio, 01 e 05. O botão amarelo. A tela toda escura."
+    },
+    "entendeu": "mais ou menos",
+    "fala": "Rapaz, foi muito rápido. Vi uns números grandes, parecia placar de jogo, e um botão amarelo de criar grupo. Tinha um 'Racha' escrito ali, então deve ser coisa de futebol. Mas o que é o 01 e o 05 eu não entendi não."
+  },
+  "ab": {
+    "variante": "A",
+    "x_px": 540,
+    "y_px": 902,
+    "facilidade": 3,
+    "comentario": "Leu o quadro do meio, viu 'entre com um código de convite' e tocou em cima dessas palavras, achando que eram o lugar de colocar o código. Não quis apertar 'Criar grupo' porque não queria criar nada. Só depois reparou no 'Entrar com código' lá embaixo, mais apagado.",
+    "fala": "Deixa eu ler... 'Você ainda não participa de um grupo. Crie um grupo ou entre com um código de convite.' Pois é, eu quero entrar com o código. Aperto aqui onde tá escrito 'código de convite'? O botão é 'Criar grupo', esse eu não quero não, vai que eu crio um grupo errado. Ah, tem outro lá embaixo, 'Entrar com código'... esse tá meio apagado, eu nem tinha visto."
+  },
+  "arvore": [
+    {
+      "tarefa": "t1",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Convidar",
+      "fala": "Meu grupo é esse Racha de Quinta, né? Entrei nele. Tem 'Convidar', é isso, convidar o amigo. Esse foi fácil."
+    },
+    {
+      "tarefa": "t2",
+      "resultado": "escolheu",
+      "item": "Agenda > Filtro: Com vaga",
+      "fala": "Fui no grupo, entrei no racha de quinta, e nada de vaga. Voltei. Tentei a Agenda e aí tem 'Com vaga'. Agora, 'filtro' eu não sei bem o que é, mas 'com vaga' é o que eu quero."
+    },
+    {
+      "tarefa": "t3",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Próximos rachas > Racha de qui, 3 dez > Confirmados e pagamentos",
+      "fala": "Eu lembrei que lá dentro do racha tinha uma palavra 'pagamentos'. Fui lá de novo. Bruno pagou, então é em 'Confirmados e pagamentos'. Acho."
+    },
+    {
+      "tarefa": "t4",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Próximos rachas > Racha de qui, 3 dez > Times",
+      "fala": "Dividir os times... tem 'Times' ali dentro do racha. Fui pelo mesmo caminho de antes, que eu já sei. É esse."
+    },
+    {
+      "tarefa": "t5",
+      "resultado": "escolheu",
+      "item": "Perfil (sua foto no topo) > Privacidade e conta",
+      "fala": "Apagar a conta? Vixe, isso dá medo. Fui no grupo primeiro, tinha 'Configurar', mas não abria nada. Fui na minha foto. Tem 'Sair da conta' e 'Privacidade e conta'. Sair não é apagar, né? Privacidade eu não sei direito o que é, mas tem a palavra conta. Fico nesse, mas não aperto nada lá dentro sem minha filha."
+    },
+    {
+      "tarefa": "t6",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Minha nota",
+      "fala": "Dar nota... Entrei no racha, não tinha. Voltei pro grupo e lá tem 'Minha nota'. Tá escrito nota, deve ser aqui que eu dou a nota. Tinha um 'Avaliar jogadores' também, mas 'nota' bate mais com o que o senhor falou."
+    },
+    {
+      "tarefa": "t7",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Próximos rachas > Racha de qui, 3 dez > Pix do racha",
+      "fala": "Pix eu vi lá dentro do racha, 'Pix do racha'. Vou lá. Cadastrar a chave deve ser aí. Mas essa parte de Pix quem mexe é meu genro."
+    }
+  ],
+  "cartoes": {
+    "Convidar amigos": "Grupos",
+    "Criar um racha": "Agenda",
+    "Confirmar que vou jogar": "Agenda",
+    "Sortear os times": "Outro lugar",
+    "Marcar quem já pagou": "Outro lugar",
+    "Cadastrar a chave Pix": "Perfil",
+    "Dar nota aos jogadores": "Grupos",
+    "Ver quem está no grupo": "Grupos",
+    "Lista de espera": "Agenda",
+    "Trocar a senha": "Perfil",
+    "Apagar minha conta": "Perfil",
+    "Número da camisa e posição": "Perfil"
+  },
+  "cartoes_comentario": "Sortear os times e marcar quem pagou eu botei em outro lugar porque isso é coisa de quem organiza, do meu genro, eu nem sei onde ficaria. Criar racha fiquei na dúvida entre grupo e agenda; botei agenda porque racha tem dia marcado. A chave Pix botei no perfil porque a chave é minha, mas no teste de antes eu achei o Pix dentro do racha, aí já não sei.",
+  "comentario_final": "É bonitinho, mas é escuro e as letras pequenas cansam a vista. Umas coisas eu achei porque tá escrito igual ao que o senhor falou, outras eu fui no chute. Tem palavra que eu não entendo, tipo 'filtro', 'privacidade'. E aquele número grande lá em cima eu até agora não sei pra que serve. Pra confirmar que vou jogar acho que eu consigo; o resto deixo pro meu genro."
+}

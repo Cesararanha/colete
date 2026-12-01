@@ -1,0 +1,89 @@
+{
+  "pid": "IA-02",
+  "fonte": "simulacao-ia",
+  "perfil": {
+    "nome": "Luana",
+    "idade": 20,
+    "faixa": "18–24",
+    "joga": "Sim",
+    "organiza": "Não",
+    "resumo": "Estudante de Sistemas de Informação em Maceió, joga futsal feminino toda semana com as amigas da faculdade, mas quem organiza é outra pessoa. Usa iPhone, Instagram, Nubank, Discord e Spotify; passa o olho rápido, não tem paciência pra texto e às vezes toca sem ler."
+  },
+  "cinco": {
+    "respostas": {
+      "o-que-e": "Um app chamado Colete, acho que de grupo de futebol, de racha.",
+      "para-que": "Pra entrar ou criar grupo do racha, tipo juntar a galera. Mais que isso não deu pra ver.",
+      "lembra": "Aquele número amarelo grandão, 01/05, parecendo placar ou relógio. O botão amarelo de Criar grupo. O título Grupos e o nome COLETE em cima."
+    },
+    "entendeu": "mais ou menos",
+    "fala": "Hm, é de grupo... de racha, eu acho? O que mais me pegou foi aquele número gigante amarelo, achei que era placar, tipo um jogo rolando. Não entendi o que era esse 01/05."
+  },
+  "ab": {
+    "variante": "B",
+    "x_px": 390,
+    "y_px": 1036,
+    "facilidade": 6,
+    "comentario": "Toquei direto no botão amarelo Entrar com código, tá escrito código e é o que mais aparece. Só tirei um ponto porque o 00/05 lá em cima me distraiu de novo, fiquei sem saber se era alguma coisa.",
+    "fala": "Ah, é aqui, ó, Entrar com código, o amarelo. Fácil. Só aquele 00 de 05 lá em cima que eu não sei o que é."
+  },
+  "arvore": [
+    {
+      "tarefa": "t1",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Convidar",
+      "fala": "Convite é do grupo, né? Entrei no grupo e tinha Convidar. De boa."
+    },
+    {
+      "tarefa": "t2",
+      "resultado": "escolheu",
+      "item": "Agenda > Filtro: Com vaga",
+      "fala": "Racha é na agenda. Opa, tem filtro Com vaga, é esse."
+    },
+    {
+      "tarefa": "t3",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Confirmados e pagamentos",
+      "fala": "Fui no racha de quinta. Pensei em Pix, mas ele pagou em dinheiro, então deve ser esse de pagamentos. Mas sei lá se eu posso mexer nisso, não sou eu que organizo."
+    },
+    {
+      "tarefa": "t4",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Times",
+      "fala": "Abri o racha e tem Times. Pronto."
+    },
+    {
+      "tarefa": "t5",
+      "resultado": "escolheu",
+      "item": "Perfil (sua foto no topo) > Privacidade e conta",
+      "fala": "Isso é coisa de conta, então foto lá em cima. Privacidade e conta, igual no Insta."
+    },
+    {
+      "tarefa": "t6",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Avaliar jogadores",
+      "fala": "Achei que ia ser dentro do racha, depois do jogo, mas não tinha. Voltei e achei no grupo, Avaliar jogadores. Meio estranho não estar no jogo."
+    },
+    {
+      "tarefa": "t7",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Pix do racha",
+      "fala": "A chave Pix é minha, então fui no perfil primeiro. Não tinha. Aí lembrei que vi Pix do racha dentro do racha. Mas aí tem que botar toda vez? Chato."
+    }
+  ],
+  "cartoes": {
+    "Convidar amigos": "Grupos",
+    "Criar um racha": "Agenda",
+    "Confirmar que vou jogar": "Agenda",
+    "Sortear os times": "Agenda",
+    "Marcar quem já pagou": "Agenda",
+    "Cadastrar a chave Pix": "Perfil",
+    "Dar nota aos jogadores": "Agenda",
+    "Ver quem está no grupo": "Grupos",
+    "Lista de espera": "Agenda",
+    "Trocar a senha": "Perfil",
+    "Apagar minha conta": "Perfil",
+    "Número da camisa e posição": "Perfil"
+  },
+  "cartoes_comentario": "Chave Pix eu botei em Perfil porque a chave é minha, que nem no Nubank, mas no app tava no racha. Dar nota eu botei na Agenda porque é depois do jogo, mas no app tava no grupo. Criar racha fiquei entre Grupos e Agenda, fui na Agenda porque racha tem data. Marcar quem pagou também deu dúvida, mas é do jogo, então Agenda.",
+  "comentario_final": "É bonitinho, escuro, parece app de agora. Achei as coisas rápido no geral. Só não entendi aquele número gigante 01/05 que fica no topo, toma metade da tela e não diz nada pra mim. E coisa de Pix e de dar nota tá num lugar que eu não esperava."
+}

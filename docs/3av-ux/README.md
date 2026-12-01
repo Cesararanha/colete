@@ -13,14 +13,21 @@ pelo `npm run serve:web`, telas em 390 × 844. As pessoas que aparecem nos print
 | `prints/ab-A.png`, `prints/ab-B.png` | As duas versões do teste A/B |
 | `prints/404-antes.png`, `prints/404-depois.png` | Microinterações: página 404 amigável (PR #112) |
 | `daltonismo/` | Simulação de protanopia, deuteranopia, tritanopia e acromatopsia (emulador de visão do Chromium) |
-| `lighthouse/antes/` | Relatório automático **antes** das correções (Lighthouse 12.6.0, celular) |
+| `lighthouse/antes/`, `lighthouse/depois/` | Relatório automático antes e depois das correções (Lighthouse 12.6.0, celular) |
+| `zoom200/` | As 9 telas com zoom de 200% |
+| `leitor-de-tela/` | A tarefa do roteiro do VoiceOver feita só pelo teclado, com o que o leitor de tela recebe em cada passo (não substitui o teste com VoiceOver) |
 | `mapa-e-fluxo.md` | Mapa do site e fluxograma da tarefa principal |
 | `changelog.md` | O que mudou desde a 2ª AV e por quê |
 | `roteiro-voiceover.md` | Roteiro do teste com leitor de tela |
+| `avaliacao-ia/` | Avaliação **simulada por IA**: 6 participantes fictícios nos testes do kit e 3 avaliadores heurísticos de IA no app real |
 
 Os testes com pessoas (5 segundos, A/B, árvore, card sorting e heurísticas) são aplicados e
-gravados pelo kit publicado em https://claude.ai/artifact/9r8cJBw87ShE8mKGqUFXwB. Os resultados
-entram aqui quando os testes forem feitos.
+gravados pelo kit publicado em https://claude.ai/artifact/9r8cJBw87ShE8mKGqUFXwB.
+
+A pasta `avaliacao-ia/` **não é teste com usuários**. Os participantes são personagens fictícios
+simulados por agentes de IA, com as mesmas tarefas do kit, e a avaliação heurística foi feita por
+três agentes de IA independentes navegando no app local. Serve para prever problemas antes do
+teste com pessoas, e está declarada assim no portfólio.
 
 ## Lighthouse antes (30/11/2026, `main` 854b0c7)
 
@@ -39,6 +46,31 @@ entram aqui quando os testes forem feitos.
 Desempenho medido sem limitação de rede (`--throttling-method=provided`), num servidor local:
 serve para comparar antes e depois, não como número de produção.
 
+## Lighthouse antes e depois (30/11/2026)
+
+"Depois" = build local com os PRs #112 (404), #113 (estados no catálogo) e #114 (correções da
+avaliação simulada) juntos, mesmas 9 telas, mesma configuração. Relatórios em `lighthouse/depois/`.
+
+| Tela | Acessibilidade | Boas práticas | Desempenho |
+|---|---|---|---|
+| Entrar | 100 → 100 | 100 → 100 | 100 → 100 |
+| Criar conta | 100 → 100 | 100 → 100 | 100 → 100 |
+| 404 | 100 → 100 | **93 → 96** | 100 → 100 |
+| Grupos | 100 → 100 | 100 → 100 | 100 → 99 |
+| Agenda | 100 → 100 | 100 → 100 | 100 → 100 |
+| Detalhe do racha | 100 → 100 | 96 → 96 | 91 → 93 |
+| Detalhe do grupo | 100 → 100 | 96 → 96 | 98 → 98 |
+| Criar racha | 100 → 100 | 100 → 100 | 100 → 100 |
+| Perfil | 100 → 100 | 100 → 100 | 100 → 100 |
+
+- **404:** a tela padrão em inglês tinha uma imagem com proporção errada (`image-aspect-ratio`);
+  a 404 nova não tem. Os 96 restantes são o erro de hidratação (React #418) do servidor local,
+  que entrega o `index.html` para endereços desconhecidos, como já registrado acima.
+- **Racha e grupo:** continuam em 96 pelo mesmo erro de hidratação, que já existia.
+- **Rótulo no nome (WCAG 2.5.3):** os mesmos itens do "antes", já justificados. As mudanças do
+  #114 não criaram nenhum novo.
+- **Desempenho:** variações de 1 a 2 pontos estão dentro do ruído de uma medição local.
+
 ### Achados e o que foi feito
 
 1. **Rótulo no nome (WCAG 2.5.3), em Grupos, Agenda, Detalhe do grupo e Perfil.** O texto visível
@@ -54,6 +86,17 @@ serve para comparar antes e depois, não como número de produção.
    As rotas dinâmicas são servidas pelo `index.html`, cujo HTML estático não é o da tela.
    Não afeta quem usa e já existia. Fica registrado para depois.
 3. **Mapas de origem ausentes:** o build de produção não publica source maps, de propósito.
+
+## Zoom de 200% (WCAG 1.4.4)
+
+Notebook de 1280 × 800 com o zoom do navegador em 200%, isto é, 640 × 400 px CSS, nas mesmas 9
+telas do Lighthouse (build com os PRs #112, #113 e #114). Prints e resultado em `zoom200/`.
+
+- Nenhuma tela rola na horizontal.
+- Nenhum texto visível fica cortado. O script acusa só "Colete" nas telas sem login, que é o
+  nome do app escondido de propósito para o leitor de tela (`AuthShell`, ver `DESIGN.md`).
+- No celular, o texto do sistema também escala até 200% sem corte (`DESIGN.md`, Acessibilidade);
+  isso foi conferido na tela, sem print.
 
 ## Daltonismo
 

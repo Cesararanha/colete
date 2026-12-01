@@ -1,0 +1,89 @@
+{
+  "pid": "IA-01",
+  "fonte": "simulacao-ia",
+  "perfil": {
+    "nome": "Marcos",
+    "idade": 38,
+    "faixa": "35+",
+    "joga": "Sim",
+    "organiza": "Sim",
+    "resumo": "Organiza o racha de quinta num society em Maceió há 8 anos. Controla a lista no WhatsApp e anota quem pagou num caderno, recebe por Pix. Android intermediário, usa WhatsApp, banco e iFood. Impaciente, lê pouco e toca no botão que parece o principal."
+  },
+  "cinco": {
+    "respostas": {
+      "o-que-e": "Um app de racha, de grupo de futebol. Tinha 'Racha de Quinta' escrito.",
+      "para-que": "Pra montar grupo do racha, criar grupo. Acho que organizar a pelada da galera.",
+      "lembra": "Aquele número grandão amarelo, 01 barra 05, parecendo placar ou relógio. O botão amarelo de criar grupo. E o nome Colete lá em cima."
+    },
+    "entendeu": "mais ou menos",
+    "fala": "Pô, é coisa de racha, isso eu peguei, tinha 'Racha de Quinta'. Agora aquele 01/05 gigante eu não sei o que é não. Placar? Data? Achei que era primeiro de maio."
+  },
+  "ab": {
+    "variante": "A",
+    "x_px": 390,
+    "y_px": 1036,
+    "facilidade": 4,
+    "comentario": "Tocou de primeira no botão grande 'Criar grupo' do cartão, por ser o botão mais forte da tela. Só depois viu o 'Entrar com código' mais embaixo, que parece texto apagado e não botão.",
+    "fala": "Ah, apertei aqui no criar grupo, é o botão que tem. Ué, mas eu não quero criar, quero entrar no do cara. Ah, tem esse 'entrar com código' lá embaixo, apagadinho, nem parece que dá pra apertar. Dá pra achar, mas vacilei."
+  },
+  "arvore": [
+    {
+      "tarefa": "t1",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Convidar",
+      "fala": "Grupo, entra no meu grupo... 'Convidar'. Fácil, é aqui."
+    },
+    {
+      "tarefa": "t2",
+      "resultado": "escolheu",
+      "item": "Agenda > Filtro: Com vaga",
+      "fala": "Racha é na agenda, né. Opa, já tem 'com vaga' aqui no filtro. Beleza."
+    },
+    {
+      "tarefa": "t3",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Próximos rachas > Racha de qui, 3 dez > Confirmados e pagamentos",
+      "fala": "Racha de quinta, entro no grupo... pensei em Membros, o Bruno tá lá, mas deixa eu ver o racha. Aqui, 'confirmados e pagamentos'. Pix não, ele pagou em dinheiro. Deu volta, mas achei."
+    },
+    {
+      "tarefa": "t4",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Times",
+      "fala": "Agora já sei, vou pela agenda que é mais rápido. Abro o racha, 'Times'. Pronto."
+    },
+    {
+      "tarefa": "t5",
+      "resultado": "escolheu",
+      "item": "Perfil (sua foto no topo) > Privacidade e conta",
+      "fala": "Isso é coisa minha, vai na minha foto. 'Privacidade e conta'... tem 'conta' no nome, deve ser aí. Não tenho certeza, mas vou nesse."
+    },
+    {
+      "tarefa": "t6",
+      "resultado": "escolheu",
+      "item": "Grupos > Racha de Quinta (seu grupo) > Avaliar jogadores",
+      "fala": "Nota é depois do jogo, vou no racha... não tem nada de nota aqui não, porra. Ah, lembrei, tinha 'avaliar jogadores' lá no grupo. Volta tudo. Aqui."
+    },
+    {
+      "tarefa": "t7",
+      "resultado": "escolheu",
+      "item": "Agenda > Racha de qui, 3 dez > Pix do racha",
+      "fala": "Pix eu vi dentro do racha, 'Pix do racha'. Deve ser aí que bota a chave. Ou é só pra mostrar o Pix? Sei lá, vou aqui mesmo."
+    }
+  ],
+  "cartoes": {
+    "Convidar amigos": "Grupos",
+    "Criar um racha": "Agenda",
+    "Confirmar que vou jogar": "Agenda",
+    "Sortear os times": "Agenda",
+    "Marcar quem já pagou": "Agenda",
+    "Cadastrar a chave Pix": "Perfil",
+    "Dar nota aos jogadores": "Agenda",
+    "Ver quem está no grupo": "Grupos",
+    "Lista de espera": "Agenda",
+    "Trocar a senha": "Perfil",
+    "Apagar minha conta": "Perfil",
+    "Número da camisa e posição": "Perfil"
+  },
+  "cartoes_comentario": "A chave Pix fiquei na dúvida: a chave é minha, então botei no perfil, mas no teste do menu eu procurei dentro do racha. Marcar quem pagou podia ser no grupo também, porque eu anoto por pessoa no caderno. Dar nota botei na agenda porque é depois do jogo, mas no menu tava no grupo.",
+  "comentario_final": "Rapaz, é bom, tem tudo que eu faço no caderno e no zap: lista, quem pagou, times. Mas umas coisas ficam escondidas, tipo esse entrar com código apagado e a chave Pix que eu não sei se boto no racha ou onde. E aquele número grandão no começo eu ainda não entendi pra que serve. Se a galera aprender a confirmar por aqui, eu largo o caderno."
+}

@@ -1,0 +1,178 @@
+{
+  "avaliador": "E2",
+  "fonte": "avaliacao-ia",
+  "perfil": "especialista em acessibilidade e mobile",
+  "metodo": "Celular de 390 px, tema escuro, contas dono (Rafael Lima), jogador (Igor Santos) e anônimo. Prints com uma cópia do olhar.mjs que clica em botões pelo nome acessível (.expo/av3/ia/E2-olhar.mjs). Contraste calculado pela cor computada de cada texto contra o fundo, alvos de toque medidos e árvore de acessibilidade lida com o Playwright. Nenhum código-fonte do app foi lido e nenhuma ação destrutiva foi confirmada.",
+  "telas_vistas": [
+    "/entrar (vazio, senha errada, Enter no teclado)",
+    "/criar-conta (vazio, dados inválidos)",
+    "/esqueci-senha (vazio, e-mail inválido)",
+    "/xyz (404, anônimo e dono)",
+    "/grupos (dono e jogador)",
+    "/grupos/criar (vazio, nome curto)",
+    "/grupos/:grupo (dono e jogador, topo e fim)",
+    "/grupos/:grupo/membros (dono)",
+    "/grupos/:grupo/convites (dono, topo e fim)",
+    "/grupos/:grupo/configuracoes (dono e jogador)",
+    "/grupos/:grupo/notas (dono)",
+    "/rachas (dono e jogador)",
+    "/rachas/:racha1 (dono: topo, meio e fim; jogador; aberto a partir do grupo)",
+    "/rachas/:racha2 (jogador)",
+    "/criar-racha (dono: vazio, valores inválidos, data passada; jogador sem grupo para organizar)",
+    "/perfil (jogador)",
+    "/perfil/senha (jogador)",
+    "/perfil/privacidade (jogador)",
+    "/join (jogador: vazio, código inválido, Enter no teclado)"
+  ],
+  "achados": [
+    {
+      "id": "E2-01",
+      "tela": "/xyz (endereço inexistente)",
+      "heuristica": "9. Ajudar a reconhecer, diagnosticar e recuperar erros",
+      "problema": "A página de rota inexistente é a padrão do Expo Router, em inglês (\"Unmatched Route\", \"Page could not be found.\", \"Go back\", \"Sitemap\"), sem a marca nem o tema do Colete e sem a barra de navegação. Os caminhos de volta são textos pequenos: \"Sitemap\" mede 72x23 px e \"Go back\" nem aparece como botão ou link na árvore de acessibilidade. Logado como dono, a tela é a mesma. Quem cai ali por um link quebrado de convite não tem uma saída clara em português.",
+      "evidencia": "E2-404-anonimo.png e E2-404-dono.png: fundo preto, título \"Unmatched Route\", URL em cinza, links azuis \"Go back • Sitemap\". A lista de controles traz só o link da URL (154x20) e \"Sitemap\" (72x23).",
+      "severidade": 3,
+      "sugestao": "Criar uma tela 404 própria, em português e no tema do app: \"Não encontramos esta página\", um botão primário de 48 px de altura para \"Ir para Grupos\" (ou \"Entrar\", se a pessoa não estiver logada) e a barra de navegação quando houver sessão. Observação: o coordenador informou que isso já foi corrigido no PR #112, que ainda não está neste build."
+    },
+    {
+      "id": "E2-02",
+      "tela": "/entrar e /join",
+      "heuristica": "7. Flexibilidade e eficiência de uso",
+      "problema": "A tecla Enter, que corresponde ao \"Ir\" do teclado do celular, não envia o formulário de login nem o de entrar em grupo. Em /grupos/criar e /esqueci-senha a mesma tecla envia e mostra a validação. A pessoa precisa fechar o teclado e procurar o botão, e o comportamento muda de uma tela para outra.",
+      "evidencia": "E2-entrar-enter.png: e-mail e senha errada preenchidos e Enter no campo Senha. Depois de 3,6 s não aparece mensagem e a tela continua igual; com o toque no botão, o erro \"E-mail ou senha incorretos.\" aparece em menos de 2 s (E2-entrar-erro.png). E2-join-enter.png: com o código ABCDE-12345 e Enter, nada acontece; com o toque em \"Conferir grupo\", aparece \"Código ou link inválido\" (E2-join-erro.png). E2-grupos-criar-enter.png: aqui o Enter mostra o erro de validação.",
+      "severidade": 2,
+      "sugestao": "Ligar o envio de todo formulário ao Enter/\"Ir\" do último campo (onSubmitEditing ou submit nativo) e, nos campos do meio, usar returnKeyType \"next\" para pular ao próximo campo."
+    },
+    {
+      "id": "E2-03",
+      "tela": "/rachas/:racha1 (dono)",
+      "heuristica": "5. Prevenção de erros",
+      "problema": "Em cada jogador confirmado, o botão destrutivo \"Remover\" ocupa a largura toda do cartão (326x48 px, borda vermelha), enquanto a ação mais comum, \"Marcar pago\", é um botão pequeno (116x44 px) logo acima. A hierarquia visual fica invertida: o maior alvo de toque da lista é o que tira alguém do racha. Também se repete cinco vezes e alonga a tela. Não confirmei se existe um passo de confirmação; o nome acessível \"Remover Bruno Costa?\" sugere que talvez exista.",
+      "evidencia": "E2-racha1-dono-meio.png: em cada cartão, \"Marcar pago\" é um botão pequeno à esquerda e \"Remover\" é uma faixa vermelha de ponta a ponta logo abaixo. A lista de controles mostra \"Remover Bruno Costa?\" 326x48 e \"Marcar Bruno Costa como pago\" 116x44.",
+      "severidade": 2,
+      "sugestao": "Deixar \"Marcar pago\" como ação principal da linha e levar \"Remover\" para um menu \"⋯\" (como já acontece em Membros) ou para um botão de texto discreto, sempre com confirmação que diga o nome do jogador e permita desfazer. Se hoje não houver confirmação, a severidade sobe para 3."
+    },
+    {
+      "id": "E2-04",
+      "tela": "/rachas/:racha1 e /rachas (dono e jogador)",
+      "heuristica": "4. Consistência e padrões",
+      "problema": "\"Vou jogar\" quer dizer duas coisas. Na Agenda é um filtro (botão alternável com aria-pressed). No racha é a ação de confirmar presença, e esse botão vem com um ícone de ✓, que costuma indicar algo já feito. Um jogador que ainda não confirmou vê \"✓ Vou jogar\" em amarelo e pode achar que já está confirmado.",
+      "evidencia": "E2-racha1-jogador.png: Igor não está entre os confirmados e mesmo assim vê o botão \"✓ Vou jogar\". E2-rachas-dono.png: o chip de filtro também se chama \"Vou jogar\". Até a ferramenta de avaliação tratou o clique no filtro como se fosse o botão de confirmar presença.",
+      "severidade": 2,
+      "sugestao": "No racha, usar o texto \"Confirmar presença\" sem ✓ e mudar para \"✓ Você vai jogar · Desistir\" depois de confirmado. Na Agenda, chamar o filtro de \"Confirmados por mim\" ou \"Meus rachas\"."
+    },
+    {
+      "id": "E2-05",
+      "tela": "/criar-racha",
+      "heuristica": "9. Ajudar a reconhecer, diagnosticar e recuperar erros",
+      "problema": "A data 31/02/2026, digitada exatamente no formato pedido, recebe a mensagem \"Informe uma data válida no formato DD/MM/AAAA.\" A mensagem culpa o formato quando o problema é que o dia não existe, e a pessoa fica sem saber o que corrigir. Na mesma tela, \"O horário final precisa ser depois do início\" e \"A data não pode ser anterior a hoje\" não têm ponto final, ao contrário das outras mensagens.",
+      "evidencia": "E2-criar-racha-invalido.png: o campo Data mostra 31/02/2026 com borda vermelha e o texto \"Informe uma data válida no formato DD/MM/AAAA.\" O campo Fim mostra a mensagem sem ponto. E2-criar-racha-passado.png: com 01/01/2020 a mensagem é específica (\"A data não pode ser anterior a hoje\"), o que mostra que o app consegue diferenciar os casos.",
+      "severidade": 2,
+      "sugestao": "Separar os casos: \"Fevereiro de 2026 tem 28 dias.\" ou \"Esse dia não existe no calendário.\" para data inexistente, e manter a mensagem de formato só quando o formato estiver errado. Padronizar a pontuação. Considerar um seletor de data nativo além da digitação."
+    },
+    {
+      "id": "E2-06",
+      "tela": "/rachas/:racha1 (dono)",
+      "heuristica": "5. Prevenção de erros",
+      "problema": "O botão primário \"Sortear times\" aparece ativo, em amarelo e na largura toda, embora 5 confirmados estejam sem nota. A tela de notas avisa que \"o sorteio não roda sem isso\". O aviso \"5 sem nota\" fica lá em cima, na seção Confirmados, longe do botão, e não há aviso perto da ação. Não toquei no botão para não alterar o seed, então não sei se ele falha com uma mensagem boa.",
+      "evidencia": "E2-racha1-dono-fim.png: \"Sortear times\" ativo logo abaixo de \"2 times / 3 times / 4 times\", sem nenhum aviso por perto. E2-racha1-dono-meio.png: o chip \"5 sem nota\" aparece no topo da lista. E2-notas-dono.png: \"8 sem nota — o sorteio não roda sem isso.\"",
+      "severidade": 2,
+      "sugestao": "Quando faltar nota, colocar logo acima do botão uma linha \"Faltam notas de 5 jogadores para sortear · Dar notas\" e desabilitar o botão com o motivo exposto (aria-describedby), ou levar direto para a tela de notas."
+    },
+    {
+      "id": "E2-07",
+      "tela": "Cabeçalhos de várias telas (grupo, membros, convites, configurações, notas, racha, perfil, trocar senha, privacidade)",
+      "heuristica": "4. Consistência e padrões",
+      "problema": "O jeito de voltar muda de tela para tela. No cabeçalho, com chevron \"<\", aparecem rótulos diferentes: \"Grupos\", \"Racha de Quinta\" (Membros), \"Voltar ao grupo\" (Convites, Configurações, Notas), \"Agenda\" e \"Voltar\" (Perfil). Em Trocar senha e Privacidade, o voltar sai do cabeçalho, entra no corpo abaixo do título com uma seta \"←\" e o rótulo \"Voltar ao perfil\". Trocar senha tem ainda um \"Cancelar\" que faz o mesmo. O Perfil não mostra a barra de abas.",
+      "evidencia": "E2-membros-dono.png (\"< Racha de Quinta\"), E2-convites-dono.png (\"< Voltar ao grupo\"), E2-grupo-dono.png (\"< Grupos\"), E2-perfil-jogador.png (\"< Voltar\", sem barra de abas), E2-perfil-senha-jogador.png (cabeçalho \"COLETE\" + \"← Voltar ao perfil\" no corpo + \"Cancelar\").",
+      "severidade": 2,
+      "sugestao": "Usar um único componente de voltar no cabeçalho, sempre com chevron e o nome da tela de destino (\"< Racha de Quinta\", \"< Perfil\"), e tirar a duplicata \"Cancelar\" e \"Voltar ao perfil\" de Trocar senha."
+    },
+    {
+      "id": "E2-08",
+      "tela": "/entrar e /join",
+      "heuristica": "4. Consistência e padrões",
+      "problema": "O app mostra erro de dois jeitos. Nos erros de campo, a borda fica vermelha, há ícone (!), texto logo abaixo e aria-invalid. Mas o erro de login (\"E-mail ou senha incorretos.\") aparece no topo do cartão sem ícone e sem marcar os campos. O erro de código inválido em /join aparece abaixo do botão, com o campo em estado normal (aria-invalid=false).",
+      "evidencia": "E2-entrar-erro.png: texto vermelho sem ícone acima do rótulo E-mail, com os campos de borda cinza. E2-join-erro.png: o campo \"ABCDE-12345\" está com borda normal e a mensagem com ícone fica abaixo de \"Conferir grupo\". Os atributos lidos mostram Código do grupo com inv=false.",
+      "severidade": 1,
+      "sugestao": "Usar o mesmo padrão de erro em todo o app: ícone + texto, junto do campo ou do botão que falhou, e aria-invalid no campo envolvido. No login, manter a mensagem como alerta, com o mesmo estilo dos erros de campo."
+    },
+    {
+      "id": "E2-09",
+      "tela": "/grupos/criar",
+      "heuristica": "3. Controle e liberdade do usuário",
+      "problema": "A tela Criar grupo não tem \"Fechar\", \"Cancelar\" nem voltar. A única saída é tocar na aba Grupos. A tela equivalente Criar racha tem \"✕ Fechar\" no cabeçalho.",
+      "evidencia": "E2-grupos-criar.png: o cabeçalho mostra só \"COLETE\" e o avatar, e o corpo traz o campo e o botão \"Criar grupo e ver convite\". E2-criar-racha.png: o cabeçalho mostra \"✕ Fechar\".",
+      "severidade": 1,
+      "sugestao": "Pôr o mesmo \"✕ Fechar\" (ou \"< Grupos\") de Criar racha no cabeçalho de Criar grupo."
+    },
+    {
+      "id": "E2-10",
+      "tela": "/grupos/:grupo (dono e jogador) e /rachas",
+      "heuristica": "6. Reconhecimento em vez de memorização",
+      "problema": "No grupo, o cartão de data do racha mostra só o dia da semana e o dia (\"QUI 03\", \"QUI 10\"), sem o mês. Na Agenda, o mesmo cartão traz o mês (\"QUI 03 DEZ\"). Perto da virada do mês, \"03\" fica ambíguo e a pessoa tem que deduzir.",
+      "evidencia": "E2-grupo-jogador.png: cartões \"QUI 03\" e \"QUI 10\" sem mês. E2-rachas-dono.png: os mesmos rachas como \"QUI 03 DEZ\" e \"QUI 10 DEZ\".",
+      "severidade": 1,
+      "sugestao": "Reaproveitar no grupo o cartão de data da Agenda, com o mês."
+    },
+    {
+      "id": "E2-11",
+      "tela": "/grupos/:grupo (dono x jogador)",
+      "heuristica": "4. Consistência e padrões",
+      "problema": "A seção Membros aparece de dois jeitos conforme o papel. O dono vê uma faixa de iniciais (\"RL BC DS FR +4\") e precisa abrir outra tela para saber quem é quem. O jogador vê a lista completa com nomes. Além disso, o jogador não vê a si mesmo marcado como \"você\" na lista. Os selos \"Dono\" e \"Jogador\" não ficam alinhados na mesma coluna (o \"Dono\" começa mais à direita).",
+      "evidencia": "E2-grupo-dono.png: faixa de avatares só com iniciais e \"+4\". E2-grupo-jogador.png e E2-grupo-jogador-fim.png: lista com nomes, \"Igor Santos\" sem indicação de \"você\" e o selo \"Dono\" desalinhado dos selos \"Jogador\". E2-membros-dono.png: o mesmo desalinhamento.",
+      "severidade": 1,
+      "sugestao": "Usar a mesma prévia para os dois papéis (por exemplo, os 3 primeiros nomes e \"Ver os 8 membros\"), marcar \"· você\" como já é feito na tela de notas e alinhar os selos à direita numa coluna fixa."
+    },
+    {
+      "id": "E2-12",
+      "tela": "/rachas/:racha1 (dono e jogador)",
+      "heuristica": "8. Estética e design minimalista",
+      "problema": "Há informação repetida e ruído no racha. O painel de vagas diz \"5/10\", \"5 vagas abertas\" e \"5 vagas\" ao mesmo tempo. Cada confirmado leva \"· Posição não informada\", que quebra em duas linhas a 390 px e se repete em todos.",
+      "evidencia": "E2-racha1-jogador.png: o painel Confirmados mostra \"5/10\", o selo \"5 vagas abertas\" e, abaixo da barra, \"5 vagas\". E2-racha1-dono-meio.png: \"Bruno Costa · Posição não informada\" em duas linhas em todos os cartões.",
+      "severidade": 1,
+      "sugestao": "Manter \"5/10\" e um único \"5 vagas abertas\". Mostrar a posição só quando existir, ou com um traço discreto."
+    },
+    {
+      "id": "E2-13",
+      "tela": "/grupos (dono e jogador)",
+      "heuristica": "2. Correspondência entre o sistema e o mundo real",
+      "problema": "O placar \"GRUPOS ATIVOS 01 / 05\" não explica o \"05\". Quem vê precisa adivinhar que é o limite de grupos. O leitor de tela recebe \"1 de 5 grupos ativos\", que é mais claro do que a versão visual.",
+      "evidencia": "E2-grupos-dono.png: placar grande \"01/05\" abaixo de \"GRUPOS ATIVOS\", sem legenda. A árvore de acessibilidade mostra img \"1 de 5 grupos ativos\".",
+      "severidade": 1,
+      "sugestao": "Pôr uma legenda curta abaixo do placar: \"1 de 5 grupos que você pode participar\"."
+    },
+    {
+      "id": "E2-14",
+      "tela": "/criar-conta",
+      "heuristica": "1. Visibilidade do status do sistema",
+      "problema": "O indicador \"Força da senha: Ainda curta — use pelo menos 8 caracteres.\" aparece antes de qualquer digitação, como se a pessoa já tivesse errado.",
+      "evidencia": "E2-criar-conta.png: o campo Senha está vazio e já mostra \"Força da senha: Ainda curta\".",
+      "severidade": 1,
+      "sugestao": "Com o campo vazio, mostrar só a regra (\"Use pelo menos 8 caracteres.\") e exibir a força a partir do primeiro caractere."
+    },
+    {
+      "id": "E2-15",
+      "tela": "/grupos/:grupo/configuracoes (dono)",
+      "heuristica": "8. Estética e design minimalista",
+      "problema": "No topo do cartão aparecem \"Racha de Quinta\" e \"Dono\" como textos soltos, sem rótulo. Logo abaixo, \"Nome do grupo\" aparece duas vezes, como título e como rótulo do campo. Há ainda um botão grande \"Atualizar dados\" no topo; em outras telas a mesma função se chama \"Atualizar\".",
+      "evidencia": "E2-configuracoes-dono.png: as linhas \"Racha de Quinta\" e \"Dono\" sem contexto, o título \"Nome do grupo\" e o rótulo \"Nome do grupo\" seguidos, e o botão \"Atualizar dados\" de 350x56. E2-grupos-dono.png: \"Atualizar\".",
+      "severidade": 1,
+      "sugestao": "Tirar as linhas soltas (ou juntá-las em \"Você é o dono de Racha de Quinta\"), manter só o rótulo do campo e usar um único nome para a ação de atualizar."
+    }
+  ],
+  "pontos_fortes": [
+    "Alvos de toque e contraste: dentro do app, todos os controles medidos têm pelo menos 44x44 px (a maioria 48 a 56 px de altura e largura quase total) e a verificação automática não achou texto visível abaixo do contraste AA no tema escuro, em nenhuma das telas medidas (entrar, criar conta, grupos, grupo, membros, convites, configurações, notas, agenda, racha, criar racha, perfil e subtelas). A única exceção é a 404 padrão.",
+    "Formulários acessíveis e mensagens úteis: campos com rótulo, type/inputmode/autocomplete corretos (email, current-password, new-password, teclado numérico em data, hora e valor), aria-invalid e aria-describedby nos erros, foco levado ao primeiro campo inválido e mensagens com exemplo (\"Digite um e-mail completo, como nome@exemplo.com.\"). As estrelas de nota são radiogroups com nome (\"Nota de Bruno Costa\") e os filtros e seletores expõem aria-pressed.",
+    "Ajuda no contexto e prevenção: o botão de voltar do racha muda conforme a origem (\"Grupos\" ou \"Agenda\"); \"Sair do grupo\" fica desabilitado para o dono com o motivo escrito; Criar racha para quem não organiza mostra um estado vazio com saída (\"Ver grupos\"); o botão do Google Maps explica o que será compartilhado; o valor em reais é formatado enquanto se digita (\"R$ 25,50\") e datas passadas são barradas com mensagem específica."
+  ],
+  "nao_verificado": [
+    "Se Remover jogador, Cancelar racha, Revogar/Regenerar convite, Apagar grupo, Transferir titularidade (\"Escolher X\"), Sair da conta e Excluir conta pedem confirmação: não toquei nesses botões para não alterar o seed nem derrubar sessões compartilhadas.",
+    "Resultado de \"Sortear times\" com jogadores sem nota (não toquei para não gravar sorteio).",
+    "Fluxo de confirmar presença (\"Vou jogar\") e o que o jogador vê sobre pagamento e Pix depois de confirmar.",
+    "Estado vazio do filtro \"Vou jogar\" na Agenda (o clique foi bloqueado pela ambiguidade com o botão de confirmar presença).",
+    "Leitura de QR, Gerar export, Editar racha, Editar perfil, Ícone do grupo, Cadastrar Pix e Adicionar jogador.",
+    "Teste com leitor de tela real (VoiceOver/TalkBack): analisei a árvore de acessibilidade, não a fala.",
+    "Tema claro, zoom de 200% ou fonte grande do sistema, e o teclado virtual de um celular de verdade (o Enter foi simulado no navegador)."
+  ]
+}
